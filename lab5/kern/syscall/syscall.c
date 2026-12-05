@@ -87,17 +87,24 @@ static int (*const syscalls[])(uint64_t arg[]) = {
 
 void syscall(void)
 {
-    // trap 已将这次异常的现场挂到 current，分发完成后也要写回同一现场。
+    // trap() 已把本次陷入的寄存器现场挂到 current->tf。
     struct trapframe *tf = current->tf;
+
+    // 用户态 ABI 用 a0 传系统调用号，用 a1 到 a5 传参数。
     uint64_t number = tf->gpr.a0;
     uint64_t args[] = {tf->gpr.a1, tf->gpr.a2, tf->gpr.a3,
                        tf->gpr.a4, tf->gpr.a5};
+
+    // 越界或未实现的编号都返回 E_INVAL 对应的负错误码。
     int result = -E_INVAL;
 
+    // && 会先检查表的边界，再读表项。表内预留的编号也可能是 NULL。
     if (number < sizeof(syscalls) / sizeof(syscalls[0]) && syscalls[number] != NULL)
     {
+        // 通过函数指针调用对应的 sys_*，例如 SYS_putc 对应 sys_putc。
         result = syscalls[number](args);
     }
-    // a0 复用为返回值。先转成与寄存器同宽的有符号类型，保留负错误码。
+
+    // int 转为寄存器宽度时保留符号。异常返回汇编会从这里恢复用户态的 a0。
     tf->gpr.a0 = (intptr_t)result;
 }
