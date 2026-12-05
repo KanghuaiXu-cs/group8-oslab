@@ -142,29 +142,34 @@ void interrupt_handler(struct trapframe *tf)
 // lab5 function1 2510789 update exception_handler
 void exception_handler(struct trapframe *tf)
 {
+    // tf 保存本次陷入的现场。cause 是异常原因，epc 是触发异常的指令地址。
+    // trap_in_kernel() 根据保存的 SPP 判断陷入前是否处于 S 态。
     if (tf->cause == CAUSE_USER_ECALL && !trap_in_kernel(tf) && current != NULL)
     {
-        // sepc 指向触发异常的 ecall。跳过固定的 4 字节，避免 sret 后重复调用。
+        // ecall 占 4 字节。先推进 epc，普通系统调用返回后就从下一条指令继续。
         tf->epc += 4;
+        // syscall() 从当前陷入帧取参数，并把结果写回该陷入帧的 a0。
         syscall();
         return;
     }
 
+    // 从用户态陷入时，按当前进程的地址空间处理读写缺页。
     if (!trap_in_kernel(tf) && current != NULL && current->mm != NULL)
     {
         if (tf->cause == CAUSE_LOAD_PAGE_FAULT || tf->cause == CAUSE_STORE_PAGE_FAULT)
         {
-            // VMM 用第 1 位区分写缺页。修好惰性映射或 COW 映射后，保留 EPC 重试原指令。
+            // VMM 约定写缺页置位 bit 1（传 2），读缺页传 0。tval 保存访存失败的地址。
             uint32_t write = tf->cause == CAUSE_STORE_PAGE_FAULT ? 2 : 0;
             if (do_pgfault(current->mm, write, tf->tval) == 0)
             {
+                // 映射修复后，保留 epc，让 CPU 重试原来的读写指令。
                 return;
             }
         }
-        // 用户访问无法恢复时，由退出路径通知父进程。
+        // 无法恢复的用户异常以 -E_FAULT 结束当前进程，父进程可通过 wait 取退出码。
         do_exit(-E_FAULT);
     }
-    // 内核异常需要保留现场，以便定位发生异常的指令与地址。
+    // 内核异常等无法按用户异常处理的情况，先打印现场，再报告致命错误。
     print_trapframe(tf);
     panic("unexpected exception in supervisor mode");
 }
