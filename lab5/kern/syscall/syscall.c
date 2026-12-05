@@ -6,32 +6,68 @@
 #include <error.h>
 
 // lab5 function1 2510789
-// 包装层把寄存器参数转换为进程接口所需的类型，资源管理留给各个 do_* 函数。
-static int sys_exit(uint64_t arg[]) { return do_exit((int)arg[0]); }
-// fork 复制已经推进 EPC 的陷入现场。父进程收到子 PID，子进程从 0 返回。
-static int sys_fork(uint64_t arg[]) { return do_fork(0, current->tf->gpr.sp, current->tf); }
-// 退出码地址来自用户态，由 do_wait 校验并通过 copy_to_user 写回。
-static int sys_wait(uint64_t arg[]) { return do_wait((int)arg[0], (int *)arg[1]); }
+// arg[0] 到 arg[4] 对应用户寄存器 a1 到 a5。各入口解包参数，再调用对应内核服务。
 
-// 名称和 ELF 数据仍在旧地址空间。do_execve 先复制它们，再切换页表。
-static int sys_exec(uint64_t arg[])
+static int sys_exit(uint64_t arg[])
 {
-    return do_execve((const char *)arg[0], (size_t)arg[1],
-                     (unsigned char *)arg[2], (size_t)arg[3]);
+    int exit_code = (int)arg[0];
+    return do_exit(exit_code);
 }
 
-static int sys_yield(uint64_t arg[]) { return do_yield(); }
-static int sys_kill(uint64_t arg[]) { return do_kill((int)arg[0]); }
-static int sys_getpid(uint64_t arg[]) { return current->pid; }
+static int sys_fork(uint64_t arg[])
+{
+    // fork 复用已经推进 EPC 的现场。普通 fork 使用标志 0，子进程从 0 返回。
+    struct trapframe *tf = current->tf;
+    uintptr_t user_sp = tf->gpr.sp;
+    return do_fork(0, user_sp, tf);
+}
+
+static int sys_wait(uint64_t arg[])
+{
+    // 退出码地址可为 NULL。实际写回前由 do_wait 校验用户地址。
+    int pid = (int)arg[0];
+    int *code_store = (int *)(uintptr_t)arg[1];
+    return do_wait(pid, code_store);
+}
+
+static int sys_exec(uint64_t arg[])
+{
+    // 名称和 ELF 来自当前地址空间，由 do_execve 校验并在切换页表前取出。
+    const char *name = (const char *)(uintptr_t)arg[0];
+    size_t name_len = (size_t)arg[1];
+    unsigned char *binary = (unsigned char *)(uintptr_t)arg[2];
+    size_t binary_size = (size_t)arg[3];
+    return do_execve(name, name_len, binary, binary_size);
+}
+
+static int sys_yield(uint64_t arg[])
+{
+    // do_yield 设置调度标志，trap 返回用户态前处理调度请求。
+    return do_yield();
+}
+
+static int sys_kill(uint64_t arg[])
+{
+    // do_kill 给目标进程登记退出请求，并按需唤醒它。
+    int pid = (int)arg[0];
+    return do_kill(pid);
+}
+
+static int sys_getpid(uint64_t arg[])
+{
+    return current->pid;
+}
 
 static int sys_putc(uint64_t arg[])
 {
-    cputchar((unsigned char)arg[0]);
+    unsigned char ch = (unsigned char)arg[0];
+    cputchar(ch);
     return 0;
 }
 
 static int sys_pgdir(uint64_t arg[])
 {
+    // 输出当前进程的用户虚拟地址区间和页表权限。
     print_pgdir();
     return 0;
 }
