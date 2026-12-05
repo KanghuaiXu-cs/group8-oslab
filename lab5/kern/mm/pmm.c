@@ -661,7 +661,8 @@ static int get_pgtable_items(size_t left, size_t right, size_t start,
     return 0;
 }
 
-// lab5 function1 2510789. Report only mappings accessible by this user process.
+// lab5 function1 2510789
+// 从当前进程的 Sv39 根页表出发，只输出用户可访问的虚拟地址区间。
 void print_pgdir(void)
 {
     if (current == NULL || current->mm == NULL)
@@ -671,6 +672,7 @@ void print_pgdir(void)
 
     pde_t *root = current->mm->pgdir;
     cprintf("user page table (Sv39):\n");
+    // 用根表项覆盖的地址范围逐段遍历，再经中间页表找到叶项。
     for (uintptr_t base = ROUNDDOWN(USERBASE, PDSIZE); base < USERTOP; base += PDSIZE)
     {
         pde_t root_entry = root[PDX1(base)];
@@ -688,6 +690,7 @@ void print_pgdir(void)
             pte_t *table = page2kva(pde2page(directory[i]));
             size_t first, end = 0;
             int perm;
+            // 合并权限相同的相邻叶项，页索引转换为左闭右开的虚拟地址区间。
             while ((perm = get_pgtable_items(0, NPTEENTRY, end, table, &first, &end)) != 0)
             {
                 if (perm & PTE_U)

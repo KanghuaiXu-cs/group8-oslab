@@ -99,6 +99,7 @@ extern struct mm_struct *check_mm_struct;
 
 // lab3 时钟与异常分派基础
 
+// lab5 function4 2510789。每五个时钟 tick 请求一次重新调度。
 #define TIME_SLICE_TICKS 5
 
 /* 中断处理：时钟中断、软件中断、外部中断、未知中断。
@@ -110,6 +111,7 @@ void interrupt_handler(struct trapframe *tf)
     switch (cause)
     {
     case IRQ_S_TIMER:
+        // 先安排下一次时钟中断。这里只登记调度请求，由用户态返回路径处理。
         clock_set_next_event();
         ticks++;
         if (current != NULL && ticks % TIME_SLICE_TICKS == 0)
@@ -142,6 +144,7 @@ void exception_handler(struct trapframe *tf)
 {
     if (tf->cause == CAUSE_USER_ECALL && !trap_in_kernel(tf) && current != NULL)
     {
+        // sepc 指向触发异常的 ecall。跳过固定的 4 字节，避免 sret 后重复调用。
         tf->epc += 4;
         syscall();
         return;
@@ -151,14 +154,17 @@ void exception_handler(struct trapframe *tf)
     {
         if (tf->cause == CAUSE_LOAD_PAGE_FAULT || tf->cause == CAUSE_STORE_PAGE_FAULT)
         {
+            // VMM 用第 1 位区分写缺页。修好惰性映射或 COW 映射后，保留 EPC 重试原指令。
             uint32_t write = tf->cause == CAUSE_STORE_PAGE_FAULT ? 2 : 0;
             if (do_pgfault(current->mm, write, tf->tval) == 0)
             {
                 return;
             }
         }
+        // 用户访问无法恢复时，由退出路径通知父进程。
         do_exit(-E_FAULT);
     }
+    // 内核异常需要保留现场，以便定位发生异常的指令与地址。
     print_trapframe(tf);
     panic("unexpected exception in supervisor mode");
 }
@@ -185,14 +191,14 @@ static inline void trap_dispatch(struct trapframe *tf)
  * */
 void trap(struct trapframe *tf)
 {
-    // dispatch based on what type of trap occurred
-    //    cputs("some trap");
+    // 启动早期可能还没有 PCB，仍可通过当前陷入帧完成分派。
     if (current == NULL)
     {
         trap_dispatch(tf);
     }
     else
     {
+        // 分发期间让 syscall 与 fork 能访问本次现场。分发后恢复此前的指针，以兼容嵌套陷入。
         struct trapframe *otf = current->tf;
         current->tf = tf;
 
@@ -203,6 +209,7 @@ void trap(struct trapframe *tf)
         current->tf = otf;
         if (!in_kernel)
         {
+            // 返回用户态前，先响应 kill，再处理 yield 或时钟提出的调度请求。
             if (current->flags & PF_EXITING)
             {
                 do_exit(-E_KILLED);

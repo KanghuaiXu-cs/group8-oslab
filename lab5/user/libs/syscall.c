@@ -2,7 +2,9 @@
 #include <unistd.h>
 #include <syscall.h>
 
-// lab5 function1 2510789. RV64 syscall arguments and return value are XLEN-wide.
+// lab5 function1 2510789
+// uCore 的调用约定使用 a0 传编号，用 a1–a5 传参数。寄存器宽度为 64 位。
+// 各个包装函数把未使用的参数补为 0，指针转换时保留完整地址。
 static inline int
 syscall(uint64_t num, uint64_t arg1, uint64_t arg2, uint64_t arg3,
         uint64_t arg4, uint64_t arg5)
@@ -13,6 +15,7 @@ syscall(uint64_t num, uint64_t arg1, uint64_t arg2, uint64_t arg3,
     register uint64_t a3 asm("a3") = arg3;
     register uint64_t a4 asm("a4") = arg4;
     register uint64_t a5 asm("a5") = arg5;
+    // a0 在异常返回时承载结果。memory 约束让编译器考虑内核对用户缓冲区的读写。
     asm volatile("ecall" : "+r"(a0) : "r"(a1), "r"(a2), "r"(a3),
                  "r"(a4), "r"(a5) : "memory");
     return (int)a0;

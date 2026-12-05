@@ -523,6 +523,7 @@ proc_run(struct proc_struct *proc)
 }
 
 // lab5 function4 2510789
+// 退出和 exec 共用地址空间拆除路径。内核线程没有自己的用户页表。
 static void release_current_mm(void)
 {
     struct mm_struct *mm = current->mm;
@@ -530,11 +531,13 @@ static void release_current_mm(void)
     {
         return;
     }
+    // 先把硬件与 PCB 都切到启动页表，并清除旧的 TLB 缓存，再释放原页表。
     current->pgdir = boot_pgdir_pa;
     write_csr(satp, ((uintptr_t)SATP_MODE_SV39 << 60) |
                     (boot_pgdir_pa >> RISCV_PGSHIFT));
     flush_tlb();
     current->mm = NULL;
+    // CLONE_VM 创建的任务可继续使用这个 mm，最后一个引用才负责销毁。
     if (mm_count_dec(mm) == 0)
     {
         exit_mmap(mm);
@@ -543,6 +546,7 @@ static void release_current_mm(void)
     }
 }
 
+// exit 释放用户资源并发布退出状态，父进程在 wait 中回收 PCB 和内核栈。
 int do_exit(int error_code)
 {
     if (current == idleproc || current == initproc)
@@ -553,6 +557,7 @@ int do_exit(int error_code)
 
     bool intr_flag;
     local_intr_save(intr_flag);
+    // 关中断后依次写入退出码、发布僵尸状态并唤醒父进程，保证它醒来就能收集结果。
     current->exit_code = error_code;
     current->state = PROC_ZOMBIE;
     if (current->parent->wait_state == WT_CHILD)
@@ -560,6 +565,7 @@ int do_exit(int error_code)
         wakeup_proc(current->parent);
     }
 
+    // cptr 指向最年轻的子进程。逐个摘下链头，挂到 init 的子进程链头。
     while (current->cptr != NULL)
     {
         struct proc_struct *child = current->cptr;
@@ -572,26 +578,31 @@ int do_exit(int error_code)
             child->optr->yptr = child;
         }
         initproc->cptr = child;
+        // 子进程可能在被收养前就已退出，立即通知正在 wait 的 init。
         if (child->state == PROC_ZOMBIE && initproc->wait_state == WT_CHILD)
         {
             wakeup_proc(initproc);
         }
     }
+    // 当前仍在自己的内核栈上运行。先切走，父进程随后才能安全释放该栈。
     schedule();
     local_intr_restore(intr_flag);
     panic("zombie process resumed");
 }
 
+// yield 复用 trap 返回处的统一调度入口。
 int do_yield(void)
 {
     current->need_resched = 1;
     return 0;
 }
 
+// kill 提交退出请求。目标在返回用户态或从 wait 醒来时进入退出流程。
 int do_kill(int pid)
 {
     bool intr_flag;
     int ret = -E_INVAL;
+    // 将 PID 查询、标志更新和唤醒放在同一个临界区。
     local_intr_save(intr_flag);
     struct proc_struct *proc = find_proc(pid);
     if (proc != NULL && proc != initproc && proc->state != PROC_ZOMBIE)
@@ -603,6 +614,7 @@ int do_kill(int pid)
         else
         {
             proc->flags |= PF_EXITING;
+            // 只唤醒允许被中断的睡眠，目标恢复后会重新检查退出标志。
             if (proc->state == PROC_SLEEPING && (proc->wait_state & WT_INTERRUPTED))
             {
                 wakeup_proc(proc);

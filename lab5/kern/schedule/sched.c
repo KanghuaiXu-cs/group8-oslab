@@ -8,6 +8,7 @@ void
 wakeup_proc(struct proc_struct *proc) {
     assert(proc->state != PROC_ZOMBIE && proc->state != PROC_RUNNABLE);
     proc->state = PROC_RUNNABLE;
+    // 唤醒已经结束本轮等待。清掉 WT_CHILD 等标志，供下一次阻塞重新登记。
     proc->wait_state = 0;
 }
 
