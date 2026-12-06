@@ -304,6 +304,8 @@ void unmap_range(pde_t *pgdir, uintptr_t start, uintptr_t end)
     } while (start != 0 && start < end);
 }
 
+// 撤销叶映射后逐级清理空页表。叶项全部无效时才释放该页表；
+// 根表项覆盖的子目录也完全清空时，再释放子目录并清掉根表项。
 void exit_range(pde_t *pgdir, uintptr_t start, uintptr_t end)
 {
     assert(start % PGSIZE == 0 && end % PGSIZE == 0);
@@ -354,10 +356,12 @@ void exit_range(pde_t *pgdir, uintptr_t start, uintptr_t end)
 
 //lab5 function3 2510538
 
-/* copy_range - 把 from 地址空间中 [start,end) 的映射复制到 to 地址空间。
- * share=false：为子进程分配新物理页，并把父页内容复制过去（普通 fork）。
- * share=true ：COW 模式，让父子进程共享同一个物理页，只读映射；
- *              写保护由 do_pgfault 在写缺页时再复制。 */
+/*
+ * copy_range 把 from 的 [start, end) 映射复制到 to。
+ * share=false 时为子进程分配新物理页、复制整页，再建立映射。
+ * Lab 5 普通 fork 的 dup_mmap 传 share=true，共享已映射的物理页。
+ * 原本可写的页清除 W 并置 COW；原本只读的页保留原权限标记。
+ */
 int copy_range(pde_t *to, pde_t *from, uintptr_t start, uintptr_t end, bool share)
 {
     assert(start % PGSIZE == 0 && end % PGSIZE == 0);
@@ -365,6 +369,7 @@ int copy_range(pde_t *to, pde_t *from, uintptr_t start, uintptr_t end, bool shar
 
     do
     {
+        // create=0 只查父页表。下级表不存在时，跳到下一个页表覆盖区间。
         pte_t *ptep = get_pte(from, start, 0);
         if (ptep == NULL)
         {
@@ -374,6 +379,7 @@ int copy_range(pde_t *to, pde_t *from, uintptr_t start, uintptr_t end, bool shar
 
         if (*ptep & PTE_V)
         {
+            // PTE_V 表示有效映射。保留用户权限和 COW 位，再由 PTE 找到物理页描述符。
             uint32_t perm = *ptep & (PTE_USER | PTE_COW);
             struct Page *page = pte2page(*ptep);
 
@@ -384,12 +390,15 @@ int copy_range(pde_t *to, pde_t *from, uintptr_t start, uintptr_t end, bool shar
                 {
                     shared_perm = (perm & ~PTE_W) | PTE_COW;
                 }
+                // 只有新增的子 PTE 增加 Page.ref。父 PTE 仍映射同一物理页，随后只改权限。
+                // 原先只有一条映射时，父子共享后 ref 从 1 变成 2。
                 if (page_insert(to, page, start, shared_perm) != 0)
                 {
                     return -E_NO_MEM;
                 }
                 if (shared_perm != perm)
                 {
+                    // 子映射成功后更新父页权限，并刷新对应地址的 TLB。
                     *ptep = (*ptep & ~PTE_W) | PTE_COW;
                     tlb_invalidate(from, start);
                 }
@@ -403,12 +412,14 @@ int copy_range(pde_t *to, pde_t *from, uintptr_t start, uintptr_t end, bool shar
                     return -E_NO_MEM;
                 }
                 memcpy(page2kva(newpage), page2kva(page), PGSIZE);
+                // 已经复制了独立物理页，继承的 COW 标记可还原为写权限。
                 if (perm & PTE_COW)
                 {
                     perm = (perm & ~PTE_COW) | PTE_W;
                 }
                 if (page_insert(to, newpage, start, perm) != 0)
                 {
+                    // 新映射失败时，回收刚分配的物理页。
                     free_page(newpage);
                     return -E_NO_MEM;
                 }

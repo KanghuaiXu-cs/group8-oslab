@@ -93,11 +93,15 @@ void switch_to(struct context *from, struct context *to);
 
 //lab5 function2 2514022 update alloc_proc
 
-// alloc_proc - 分配一个 proc_struct 并清零初始化所有字段。
-// 与 lab4 相比，lab5 新增了用户态相关的字段：wait_state、cptr/yptr/optr、
-// 以及（从 lab4 迁移过来的）exit_code。其余字段（state、pid、runs、kstack、
-// need_resched、parent、mm、context、tf、pgdir、flags、name、list_link、
-// hash_link）与 lab4 一致。这里全部初始化为 0/NULL，避免未初始化字段被误用。
+/*
+ * alloc_proc 分配并初始化进程控制块（PCB）。开机先为 idle、init 和
+ * user_main 各分配一个 PCB，以后每次 fork 也走这里。分配后由创建流程
+ * 填入 PID、接入链表，再由调度器运行。
+ * PCB 记录进程的身份（pid/name）、状态（state/runs/need_resched/flags）、
+ * 现场（kstack/context/tf）、地址空间（mm/pgdir）和退出信息（wait_state/exit_code）。
+ * parent/cptr/optr/yptr 维护父子和兄弟关系。list_link 和 hash_link 分别将
+ * PCB 挂到全局进程链表和按 PID 查找的哈希表。
+ */
 static struct proc_struct *
 alloc_proc(void)
 {
@@ -114,6 +118,8 @@ alloc_proc(void)
         proc->mm = NULL;           // 用户地址空间；内核线程为 NULL
         memset(&(proc->context), 0, sizeof(struct context)); // 上下文（寄存器现场）
         proc->tf = NULL;           // 中断帧，copy_thread 时设置
+        // 启动时内核线程的 mm 为 NULL，copy_mm 直接返回；给 pgdir 设好默认值，
+        // 这样 proc_run 写 satp 时仍用有效的内核页表，首次切换时才能继续取指。
         proc->pgdir = boot_pgdir_pa; // 内核线程复用启动页表
         proc->flags = 0;           // 进程标志位（PF_EXITING 等）
         memset(proc->name, 0, PROC_NAME_LEN + 1); // 进程名清零
@@ -269,11 +275,11 @@ find_proc(int pid)
 
 //lab5 function2 2514022 update kernel_thread
 
-// kernel_thread - 创建一个内核线程，入口为 fn，参数为 arg。
-// 内核线程没有用户地址空间（mm 为 NULL），所以构造一个空的 trapframe，
-// 把 fn 的地址写进 epc、sstatus 置为内核态（SPP=1），再复用 do_fork 完成创建。
-// 之所以走 do_fork 而不是直接 alloc_proc + 手动挂链，是为了让内核线程和
-// 用户进程共用同一套"PCB + 内核栈 + 首次现场 + 进程树"的创建框架。
+// kernel_thread 将函数 fn 和参数 arg 封装为可被调度的内核线程。
+// 开机时 proc_init 用它创建 init，init_main 再用它创建 user_main。
+// s0 保存 fn，s1 保存 arg；epc 指向 kernel_thread_entry，由入口汇编
+// 将参数送到 a0 后调用 fn。SPP=1 让首次 sret 在 S 态继续执行。
+// 内核线程和用户 fork 共用 do_fork 的 PCB、内核栈及进程关系初始化。
 int
 kernel_thread(int (*fn)(void *), void *arg, uint32_t clone_flags)
 {
@@ -338,8 +344,17 @@ put_pgdir(struct mm_struct *mm)
 
 //lab5 function3 2510538 update copy_mm
 
-/* copy_mm - 根据 clone_flags 决定共享还是复制当前进程的 mm。
- * 内核线程 current->mm 为 NULL，直接返回；用户进程 fork 时复制 mm。 */
+/*
+ * copy_mm 根据 clone_flags 决定新进程的地址空间。
+ *
+ * 普通 fork 创建独立 mm 和根页表，复制 VMA，并通过 COW 共享已映射的页。
+ * CLONE_VM 共享原 mm、页表和 VMA，写入可彼此看到，也只增加 mm_count。
+ * 父进程的 mm 为 NULL 时直接返回，新进程沿用分配 PCB 时设置的启动页表。
+ *
+ * mm_count 统计引用同一个 mm 的进程数。Page.ref 统计物理页的映射引用。
+ * 普通 fork 的子 mm 初始引用为 1，父子共享的物理页各多一条 PTE。
+ * 同一进程把一页映射到两个虚拟地址时，这两条 PTE 也分别计入 Page.ref。
+ */
 static int
 copy_mm(uint32_t clone_flags, struct proc_struct *proc)
 {
@@ -360,10 +375,12 @@ copy_mm(uint32_t clone_flags, struct proc_struct *proc)
 
     // 普通 fork：新建 mm、新建页目录、再逐 vma 复制映射
     int ret = -E_NO_MEM;
+    // mm_create 的返回值赋给 mm，为 NULL 时按分配失败处理。
     if ((mm = mm_create()) == NULL)
     {
         goto bad_mm;
     }
+    // 新根页表继承启动页表的内核映射，用户进程进内核后仍能访问内核空间。
     if (setup_pgdir(mm) != 0)
     {
         goto bad_pgdir_cleanup_mm;
@@ -397,7 +414,14 @@ bad_mm:
     return ret;
 }
 
-// copy_thread - 为子进程/线程准备首次运行的内核栈现场
+/*
+ * copy_thread 为从未运行过的进程准备第一次调度所需的两份现场。
+ * trapframe 放在新进程的内核栈高端，复制父进程的寄存器和 CSR，或复制
+ * kernel_thread 合成的现场。普通 fork 把子现场的 a0 设为 0，并从传入的
+ * 用户栈地址恢复 sp；内核线程的 esp 为 0，sp 取新内核栈上的 trapframe 地址。
+ * context 保存内核切换用的最小现场。ra 指向 forkret，sp 指向新 trapframe，
+ * 因此 switch_to 选中子进程后，由 forkret 经异常返回路径开始执行。
+ */
 static void
 copy_thread(struct proc_struct *proc, uintptr_t esp, struct trapframe *tf)
 {
@@ -418,7 +442,13 @@ copy_thread(struct proc_struct *proc, uintptr_t esp, struct trapframe *tf)
 
 //lab5 function3 2510538
 
-/* do_fork - 创建子进程/线程：PCB、内核栈、用户 mm、首次运行现场、pid、进程树。 */
+/*
+ * do_fork 依次准备 PCB、内核栈、地址空间和首次运行现场，再发布 PID 与进程关系。
+ * clone_flags 控制地址空间的共享方式。stack 指定子进程的用户栈，内核线程传 0。
+ * tf 来自父进程的当前陷入现场，或由 kernel_thread 构造。
+ * 内核栈分配失败时释放 PCB，copy_mm 失败时还要释放已分配的内核栈。
+ * 所有资源准备完成后才登记并唤醒新进程，让调度器看到的是完整的 PCB。
+ */
 int do_fork(uint32_t clone_flags, uintptr_t stack, struct trapframe *tf)
 {
     int ret = -E_NO_FREE_PROC;
@@ -465,6 +495,7 @@ int do_fork(uint32_t clone_flags, uintptr_t stack, struct trapframe *tf)
     bool intr_flag;
     local_intr_save(intr_flag);
     {
+        // get_pid 分配正的子 PID。父进程的 fork 返回这个 PID，子进程的 a0 返回 0。
         proc->pid = get_pid();
         hash_proc(proc);
         set_links(proc);
@@ -641,6 +672,17 @@ static int kernel_execve(const char *name, unsigned char *binary, size_t size)
 }
 
 
+/*
+ * Challenge 2（2514022）用户程序何时加载
+ *
+ * 构建时，各用户程序先单独链接成 ELF。Makefile 把这些 ELF 当作二进制
+ * 数据链接进内核，并生成 _binary_obj___user_*_out_start 和 _size。
+ * QEMU 把内核镜像载入 0x80200000 时，这些 ELF 字节已进入物理内存。
+ * 运行时 user_main 用这些符号找到 ELF，load_icode 建立进程自己的用户
+ * 映射，填充程序段和 trapframe，随后由 sret 进入用户态。
+ * Lab 5 用内嵌 ELF 在没有文件系统的阶段演示装载。Linux 通常通过 VFS
+ * 读取文件的 ELF 元数据、建立文件映射，并通过页缓存按需调入页面。
+ */
 #define __KERNEL_EXECVE(name, binary, size) ({           \
     cprintf("kernel_execve: pid = %d, name = \"%s\".\n", \
             current->pid, name);                         \
@@ -664,6 +706,14 @@ static int kernel_execve(const char *name, unsigned char *binary, size_t size)
 
 //lab5 function2 2514022
 
+/*
+ * 模块二的开机运行顺序
+ * kern_init 先初始化内存和 trap，再调用 proc_init 创建 idle（PID 0）和 init（PID 1）。
+ * cpu_idle 首次调度 init_main。它创建 PID 2 的 user_main 后进入 do_wait。
+ * user_main 选中 ELF 并调用 kernel_execve，随后经 do_execve、load_icode
+ * 和 forkrets 进入用户态。默认运行 hello，评分时使用指定的用户程序。
+ * PID 2 退出后唤醒 init，init 回收子进程、核对内存基线并关机。
+ */
 // proc_init - 建立 idleproc 和 initproc，把系统推进到"有内核线程可调度"的状态。
 // 这是模块二启动链的总入口，init.c 的 kern_init 在 vmm_init 之后调用它。
 // 步骤：
@@ -742,8 +792,8 @@ init_main(void *arg)
 }
 
 // user_main - 过渡内核线程：把自己从内核线程转换成第一个用户进程。
-// 它通过 KERNEL_EXECVE2 宏引用"链接进内核镜像的用户程序二进制"符号
-// （start/size 由编译期 -DTEST 注入），调用 kernel_execve 完成真正的转换。
+// 默认通过 KERNEL_EXECVE 选择 hello，指定 TEST 时用 KERNEL_EXECVE2 的
+// start/size 符号选择用户 ELF。转换成功后还是同一个 PID，从用户入口继续执行。
 // 这里的宏实现见上文 KERNEL_EXECVE/KERNEL_EXECVE2 定义。
 static int
 user_main(void *arg)
@@ -758,9 +808,9 @@ user_main(void *arg)
 }
 
 // do_execve - 用新程序替换当前进程的映像。
-// 先释放当前进程的旧地址空间（mm + 页目录），再调用 load_icode 装载新程序。
-// 注意：必须先回收旧 mm，再装载新程序，否则旧地址空间会残留，造成页表和
-// 物理页泄漏。name/len 目前仅作记录，真正决定装载内容的是 binary/size。
+// 先检查名称和 ELF 范围，保留后续装载需要的字节，再释放旧 mm 并调用 load_icode。
+// 首次从 user_main 启动时旧 mm 为 NULL，直接进入装载。用户进程再次 exec 时，
+// 旧用户地址空间会被拆除，因此传入的名称和 ELF 要先复制到内核。
 int
 do_execve(const char *name, size_t len, unsigned char *binary, size_t size)
 {
@@ -949,6 +999,9 @@ bad_mm:
     goto out;
 }
 
+// 开机时 init 等待 PID 2。子进程仍运行时，init 在此次 do_wait 内睡眠并主动调度。
+// 被唤醒后，同一次调用重新查找并回收僵尸子进程，返回 0。
+// init 再调用 do_wait，发现子进程已全部回收时收到 -E_BAD_PROC，进入正常收尾。
 // do_wait - 让当前进程等待 pid 指定的子进程退出并回收其资源。
 // pid==0 表示等待任意一个子进程；pid>0 等待指定子进程。
 // 找到满足条件的 ZOMBIE 子进程后：记录退出码、从进程树和哈希表摘除、释放其

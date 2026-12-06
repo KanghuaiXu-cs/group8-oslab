@@ -76,7 +76,9 @@ vma_create(uintptr_t vm_start, uintptr_t vm_end, uint32_t vm_flags)
     return vma;
 }
 
-// find_vma - find a vma  (vma->vm_start <= addr <= vma_vm_end)
+// find_vma 查找包含 addr 的左闭右开区间 [vm_start, vm_end)。
+// mmap_cache 缓存上次命中的 VMA。同一区间内再次查找时可直接返回，
+// 例如先查数据区的 0x803100，再查同区的 0x803200；访问另一段则遍历链表。
 struct vma_struct *
 find_vma(struct mm_struct *mm, uintptr_t addr)
 {
@@ -212,7 +214,13 @@ out:
 
 //lab5 function3 2510538
 
-// dup_mmap - 复制 from 的 VMA 结构，并调用 copy_range 处理页表/页面
+/*
+ * dup_mmap 把父进程 from 的 VMA 区间和权限复制给子进程 to。
+ * VMA 登记允许访问的地址范围，PTE 记录当前虚拟页对应的物理页。
+ * vma_create 复制左闭右开的地址区间和 vm_flags，insert_vma_struct
+ * 按 vm_start 排序并检查相邻区间。copy_range 再处理该区间的有效 PTE。
+ * list 和 le 用来遍历父 VMA 链表，nvma 是新建的子 VMA。
+ */
 int dup_mmap(struct mm_struct *to, struct mm_struct *from)
 {
     assert(to != NULL && from != NULL);
@@ -229,7 +237,7 @@ int dup_mmap(struct mm_struct *to, struct mm_struct *from)
 
         insert_vma_struct(to, nvma);
 
-        // Challenge 1：COW 模式下共享物理页，父子都只读
+        // Challenge 1：share=1 启用 COW。保留真正只读页的权限，只给原可写页加 COW 标记。
         bool share = 1;
         if (copy_range(to->pgdir, from->pgdir, vma->vm_start, vma->vm_end, share) != 0)
         {
@@ -239,13 +247,29 @@ int dup_mmap(struct mm_struct *to, struct mm_struct *from)
     return 0;
 }
 
-// do_pgfault - 处理用户态缺页异常
-// error_code 的 bit1 表示写缺页（1=写，0=读）；COW 需要区分读写。
+/*
+ * do_pgfault 处理 mm 中 addr 的缺页。error_code 的 bit 1 区分写与读。
+ * VMA 授权决定访问是否合法；PTE_COW 区分原可写的 COW 页与真正只读的页。
+ *
+ * 例如一页 A 起初只有父进程的一条映射。
+ *   fork 后，父子 PTE 同指 A，W=0、COW=1、A.ref=2。
+ *   子进程写 A 时触发缺页，内核复制为 B 并替换子 PTE。子页 B 可写，
+ *   A.ref 从 2 变 1，B.ref 从 0 变 1，父 PTE 仍指向 A。
+ *   父进程后来写 A 时，A 只有一条映射，清 COW 并恢复 W 即可复用 A。
+ *
+ * 引用偏高会让页无法回收，偏低会提前释放仍在使用的页。父页还保留 W，
+ * 或更新 PTE 后继续用旧 TLB，都会破坏写隔离。成功时保留 EPC，
+ * 回到用户态重试原访存指令。fork 失败时由 copy_mm 清理已建立的子映射。
+ *
+ * forktest 可检查批量创建与等待，exit 核对退出码，forktree 观察多层 fork。
+ * cowtest 检查父子写隔离、惰性零页、退出码和回收后的内存基线。
+ */
 int do_pgfault(struct mm_struct *mm, uint32_t error_code, uintptr_t addr)
 {
     struct vma_struct *vma = find_vma(mm, addr);
     bool write = (error_code & 2) != 0;
     pgfault_num++;
+    // 先检查 VMA 授权和栈底守卫页，再分配页面或处理 COW。
     if (vma == NULL || addr < vma->vm_start ||
         !(vma->vm_flags & (write ? VM_WRITE : VM_READ)) ||
         ((vma->vm_flags & VM_STACK) && addr < vma->vm_start + PGSIZE))
@@ -253,12 +277,14 @@ int do_pgfault(struct mm_struct *mm, uint32_t error_code, uintptr_t addr)
         return -E_INVAL;
     }
 
+    // 用 VMA 权限生成新 PTE 的 U/R/W/X 位。
     uint32_t perm = PTE_U;
     if (vma->vm_flags & VM_READ) { perm |= PTE_R; }
     if (vma->vm_flags & VM_WRITE) { perm |= PTE_R | PTE_W; }
     if (vma->vm_flags & VM_EXEC) { perm |= PTE_X; }
 
     addr = ROUNDDOWN(addr, PGSIZE);
+    // 先查询已有 PTE。合法区间首次访问时按需分配映射和清零。
     pte_t *ptep = get_pte(mm->pgdir, addr, 0);
     if (ptep == NULL || *ptep == 0)
     {
@@ -271,12 +297,14 @@ int do_pgfault(struct mm_struct *mm, uint32_t error_code, uintptr_t addr)
         return 0;
     }
 
+    // COW 只处理带 V/U/COW 标志且当前 W=0 的有效用户页上的写缺页。
     const pte_t cow = PTE_V | PTE_U | PTE_COW;
     if (!write || (*ptep & cow) != cow || (*ptep & PTE_W))
     {
         return -E_INVAL;
     }
     struct Page *page = pte2page(*ptep);
+    // 只有当前 PTE 引用此页时，原地恢复写权限，并清掉对应地址的旧 TLB 项。
     if (page_ref(page) == 1)
     {
         *ptep = (*ptep & ~PTE_COW) | PTE_W;
@@ -284,15 +312,19 @@ int do_pgfault(struct mm_struct *mm, uint32_t error_code, uintptr_t addr)
         return 0;
     }
 
+    // 还有其他 PTE 引用旧页。给当前写入者分配新页，保留其他映射看到的内容。
     struct Page *newpage = alloc_page();
     if (newpage == NULL)
     {
         return -E_NO_MEM;
     }
+    // page2kva 提供内核可以访问的地址。复制整页后替换当前映射，
+    // page_insert 更新新旧页的引用并刷新 TLB。
     memcpy(page2kva(newpage), page2kva(page), PGSIZE);
     int ret = page_insert(mm->pgdir, newpage, addr, perm);
     if (ret != 0)
     {
+        // 安装新映射失败时归还新页。
         free_page(newpage);
     }
     return ret;
