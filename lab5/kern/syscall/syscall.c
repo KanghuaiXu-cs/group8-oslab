@@ -6,7 +6,12 @@
 #include <error.h>
 
 // lab5 function1 2510789
-// arg[0] 到 arg[4] 对应用户寄存器 a1 到 a5。各入口解包参数，再调用对应内核服务。
+// syscall 将 a1 到 a5 存入参数数组。各 sys_* 取出需要的参数，再调用内核服务。
+//
+// fork 创建可独立调度的子进程。sys_fork 为用户调用准备参数，用户 fork 和
+// kernel_thread 共用 do_fork。trapframe 提供子进程的起始 PC 和寄存器现场。
+// 单独传入的栈参数决定子进程首次运行时的 sp。用户 fork 传原用户 sp，
+// 内核线程传 0，由内核为新线程设置自己的内核栈。
 
 // SYS_exit（a0 = 1）结束当前进程。a1 是退出码，通常 0 表示成功。
 // 例如 exit(23) 会留下退出码 23，父进程可以用 waitpid(pid, &code) 取到它。
