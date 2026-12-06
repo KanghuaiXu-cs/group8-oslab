@@ -125,3 +125,217 @@ typedef struct
 #endif /* !__ASSEMBLER__ */
 
 #endif /* !__KERN_MM_MEMLAYOUT_H__ */
+
+// 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+// BEGIN ARCHIVE COMMENTS lab5_new(2).zip
+// source line 4 (1 lines)
+// |/* This file contains the definitions for memory management in our OS. */|
+// source line 6 (40 lines)
+// |/* *|
+// | * Virtual memory map:                                          Permissions|
+// | *                                                              kernel/user|
+// | *|
+// | *     4G ------------------> +---------------------------------+|
+// | *                            |                                 ||
+// | *                            |         Empty Memory (*)        ||
+// | *                            |                                 ||
+// | *                            +---------------------------------+ 0xFB000000|
+// | *                            |   Cur. Page Table (Kern, RW)    | RW/-- PTSIZE|
+// | *     VPT -----------------> +---------------------------------+ 0xFAC00000|
+// | *                            |        Invalid Memory (*)       | --/--|
+// | *     KERNTOP -------------> +---------------------------------+ 0xF8000000|
+// | *                            |                                 ||
+// | *                            |    Remapped Physical Memory     | RW/-- KMEMSIZE|
+// | *                            |                                 ||
+// | *     KERNBASE ------------> +---------------------------------+ 0xC0000000|
+// | *                            |        Invalid Memory (*)       | --/--|
+// | *     USERTOP -------------> +---------------------------------+ 0xB0000000|
+// | *                            |           User stack            ||
+// | *                            +---------------------------------+|
+// | *                            |                                 ||
+// | *                            :                                 :|
+// | *                            |         ~~~~~~~~~~~~~~~~        ||
+// | *                            :                                 :|
+// | *                            |                                 ||
+// | *                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~|
+// | *                            |       User Program & Heap       ||
+// | *     UTEXT ---------------> +---------------------------------+ 0x00800000|
+// | *                            |        Invalid Memory (*)       | --/--|
+// | *                            |  - - - - - - - - - - - - - - -  ||
+// | *                            |    User STAB Data (optional)    ||
+// | *     USERBASE, USTAB------> +---------------------------------+ 0x00200000|
+// | *                            |        Invalid Memory (*)       | --/--|
+// | *     0 -------------------> +---------------------------------+ 0x00000000|
+// | * (*) Note: The kernel ensures that "Invalid Memory" is *never* mapped.|
+// | *     "Empty Memory" is normally unmapped, but user programs may map pages|
+// | *     there if desired.|
+// | *|
+// | * */|
+// source line 47 (1 lines)
+// |/* All physical memory mapped at this address */|
+// source line 49 (1 lines)
+// |// the maximum amount of physical memory|
+// source line 53 (6 lines)
+// |/* *|
+// | * Virtual page table. Entry PDX[VPT] in the PD (Page Directory) contains|
+// | * a pointer to the page directory itself, thereby turning the PD into a page|
+// | * table, which maps all the PTEs (Page Table Entry) containing the page mappings|
+// | * for the entire virtual address space into that 4 Meg region starting at VPT.|
+// | * */|
+// source line 60 (1 lines)
+// |// # of pages in kernel stack|
+// source line 61 (1 lines)
+// |// sizeof kernel stack|
+// source line 65 (1 lines)
+// |// # of pages in user stack|
+// source line 66 (1 lines)
+// |// sizeof user stack|
+// source line 69 (1 lines)
+// |// where user programs generally begin|
+// source line 70 (1 lines)
+// |// the location of the user STABS data structure|
+// source line 86 (1 lines)
+// |// the pte can also be a swap entry|
+// source line 88 (5 lines)
+// |/* *|
+// | * struct Page - Page descriptor structures. Each Page describes one|
+// | * physical page. In kern/mm/pmm.h, you can find lots of useful functions|
+// | * that convert Page to other data types, such as physical address.|
+// | * */|
+// source line 95 (1 lines)
+// |// page frame's reference counter|
+// source line 96 (1 lines)
+// |// array of flags that describe the status of the page frame|
+// source line 97 (1 lines)
+// |// the num of free block, used in first fit pm manager|
+// source line 98 (1 lines)
+// |// free list link|
+// source line 99 (1 lines)
+// |// used for pra (page replace algorithm)|
+// source line 100 (1 lines)
+// |// used for pra (page replace algorithm)|
+// source line 103 (1 lines)
+// |/* Flags describing the status of a page frame */|
+// source line 104 (1 lines)
+// |// if this bit=1: the Page is reserved for kernel, cannot be used in alloc/free_pages; otherwise, this bit=0|
+// source line 105 (1 lines)
+// |// if this bit=1: the Page is the head page of a free memory block(contains some continuous_addrress pages), and can be used in alloc_pages; if this bit=0: if the Page is the the head page of a free memory block, then this Page and the memory block is alloced. Or this Page isn't the head page.|
+// source line 114 (1 lines)
+// |// convert list entry to page|
+// source line 118 (1 lines)
+// |/* free_area_t - maintains a doubly linked list to record free (unused) pages */|
+// source line 121 (1 lines)
+// |// the list header|
+// source line 122 (1 lines)
+// |// # of free pages in this free list|
+// source line 125 (1 lines)
+// |/* !__ASSEMBLER__ */|
+// source line 127 (1 lines)
+// |/* !__KERN_MM_MEMLAYOUT_H__ */|
+// END ARCHIVE COMMENTS lab5_new(2).zip
+// BEGIN ARCHIVE COMMENTS lab5(2).zip
+// source line 4 (1 lines)
+// |/* This file contains the definitions for memory management in our OS. */|
+// source line 6 (40 lines)
+// |/* *|
+// | * Virtual memory map:                                          Permissions|
+// | *                                                              kernel/user|
+// | *|
+// | *     4G ------------------> +---------------------------------+|
+// | *                            |                                 ||
+// | *                            |         Empty Memory (*)        ||
+// | *                            |                                 ||
+// | *                            +---------------------------------+ 0xFB000000|
+// | *                            |   Cur. Page Table (Kern, RW)    | RW/-- PTSIZE|
+// | *     VPT -----------------> +---------------------------------+ 0xFAC00000|
+// | *                            |        Invalid Memory (*)       | --/--|
+// | *     KERNTOP -------------> +---------------------------------+ 0xF8000000|
+// | *                            |                                 ||
+// | *                            |    Remapped Physical Memory     | RW/-- KMEMSIZE|
+// | *                            |                                 ||
+// | *     KERNBASE ------------> +---------------------------------+ 0xC0000000|
+// | *                            |        Invalid Memory (*)       | --/--|
+// | *     USERTOP -------------> +---------------------------------+ 0xB0000000|
+// | *                            |           User stack            ||
+// | *                            +---------------------------------+|
+// | *                            |                                 ||
+// | *                            :                                 :|
+// | *                            |         ~~~~~~~~~~~~~~~~        ||
+// | *                            :                                 :|
+// | *                            |                                 ||
+// | *                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~|
+// | *                            |       User Program & Heap       ||
+// | *     UTEXT ---------------> +---------------------------------+ 0x00800000|
+// | *                            |        Invalid Memory (*)       | --/--|
+// | *                            |  - - - - - - - - - - - - - - -  ||
+// | *                            |    User STAB Data (optional)    ||
+// | *     USERBASE, USTAB------> +---------------------------------+ 0x00200000|
+// | *                            |        Invalid Memory (*)       | --/--|
+// | *     0 -------------------> +---------------------------------+ 0x00000000|
+// | * (*) Note: The kernel ensures that "Invalid Memory" is *never* mapped.|
+// | *     "Empty Memory" is normally unmapped, but user programs may map pages|
+// | *     there if desired.|
+// | *|
+// | * */|
+// source line 47 (1 lines)
+// |/* All physical memory mapped at this address */|
+// source line 49 (1 lines)
+// |// the maximum amount of physical memory|
+// source line 53 (6 lines)
+// |/* *|
+// | * Virtual page table. Entry PDX[VPT] in the PD (Page Directory) contains|
+// | * a pointer to the page directory itself, thereby turning the PD into a page|
+// | * table, which maps all the PTEs (Page Table Entry) containing the page mappings|
+// | * for the entire virtual address space into that 4 Meg region starting at VPT.|
+// | * */|
+// source line 60 (1 lines)
+// |// # of pages in kernel stack|
+// source line 61 (1 lines)
+// |// sizeof kernel stack|
+// source line 65 (1 lines)
+// |// # of pages in user stack|
+// source line 66 (1 lines)
+// |// sizeof user stack|
+// source line 69 (1 lines)
+// |// where user programs generally begin|
+// source line 70 (1 lines)
+// |// the location of the user STABS data structure|
+// source line 86 (1 lines)
+// |// the pte can also be a swap entry|
+// source line 88 (5 lines)
+// |/* *|
+// | * struct Page - Page descriptor structures. Each Page describes one|
+// | * physical page. In kern/mm/pmm.h, you can find lots of useful functions|
+// | * that convert Page to other data types, such as physical address.|
+// | * */|
+// source line 95 (1 lines)
+// |// page frame's reference counter|
+// source line 96 (1 lines)
+// |// array of flags that describe the status of the page frame|
+// source line 97 (1 lines)
+// |// the num of free block, used in first fit pm manager|
+// source line 98 (1 lines)
+// |// free list link|
+// source line 99 (1 lines)
+// |// used for pra (page replace algorithm)|
+// source line 100 (1 lines)
+// |// used for pra (page replace algorithm)|
+// source line 103 (1 lines)
+// |/* Flags describing the status of a page frame */|
+// source line 104 (1 lines)
+// |// if this bit=1: the Page is reserved for kernel, cannot be used in alloc/free_pages; otherwise, this bit=0|
+// source line 105 (1 lines)
+// |// if this bit=1: the Page is the head page of a free memory block(contains some continuous_addrress pages), and can be used in alloc_pages; if this bit=0: if the Page is the the head page of a free memory block, then this Page and the memory block is alloced. Or this Page isn't the head page.|
+// source line 114 (1 lines)
+// |// convert list entry to page|
+// source line 118 (1 lines)
+// |/* free_area_t - maintains a doubly linked list to record free (unused) pages */|
+// source line 121 (1 lines)
+// |// the list header|
+// source line 122 (1 lines)
+// |// # of free pages in this free list|
+// source line 125 (1 lines)
+// |/* !__ASSEMBLER__ */|
+// source line 127 (1 lines)
+// |/* !__KERN_MM_MEMLAYOUT_H__ */|
+// END ARCHIVE COMMENTS lab5(2).zip

@@ -18,3 +18,9 @@ add_custom_target(lab5 ALL
     SOURCES ${LAB5_SOURCES} Makefile
     USES_TERMINAL
     VERBATIM)
+
+# 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+# BEGIN ARCHIVE COMMENTS lab5(2).zip
+# source line 4 (1 lines)
+# |# Keep Make's RV64 cross-compile, linker scripts, and embedded user ELFs.|
+# END ARCHIVE COMMENTS lab5(2).zip

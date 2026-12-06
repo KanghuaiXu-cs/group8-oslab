@@ -23,3 +23,31 @@ void
 srand(unsigned int seed) {
     next = seed;
 }
+
+// 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+// BEGIN ARCHIVE COMMENTS lab5_new(2).zip
+// source line 6 (5 lines)
+// |/* *|
+// | * rand - returns a pseudo-random integer|
+// | *|
+// | * The rand() function return a value in the range [0, RAND_MAX].|
+// | * */|
+// source line 18 (4 lines)
+// |/* *|
+// | * srand - seed the random number generator with the given number|
+// | * @seed:   the required seed number|
+// | * */|
+// END ARCHIVE COMMENTS lab5_new(2).zip
+// BEGIN ARCHIVE COMMENTS lab5(2).zip
+// source line 6 (5 lines)
+// |/* *|
+// | * rand - returns a pseudo-random integer|
+// | *|
+// | * The rand() function return a value in the range [0, RAND_MAX].|
+// | * */|
+// source line 18 (4 lines)
+// |/* *|
+// | * srand - seed the random number generator with the given number|
+// | * @seed:   the required seed number|
+// | * */|
+// END ARCHIVE COMMENTS lab5(2).zip

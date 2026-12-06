@@ -145,3 +145,81 @@ int mon_backtrace(int argc, char **argv, struct trapframe *tf)
     print_stackframe();
     return 0;
 }
+
+// 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+// BEGIN ARCHIVE COMMENTS lab5_new(2).zip
+// source line 8 (4 lines)
+// |/* *|
+// | * Simple command-line kernel monitor useful for controlling the|
+// | * kernel and exploring the system interactively.|
+// | * */|
+// source line 17 (1 lines)
+// |    // return -1 to force monitor to exit|
+// source line 27 (1 lines)
+// |/* return if kernel is panic, in kern/debug/panic.c */|
+// source line 32 (1 lines)
+// |/***** Kernel monitor command interpreter *****/|
+// source line 37 (1 lines)
+// |/* parse - parse the command buffer into whitespace-separated arguments */|
+// source line 44 (1 lines)
+// |        // find global whitespace|
+// source line 54 (1 lines)
+// |        // save and scan past next arg|
+// source line 68 (4 lines)
+// |/* *|
+// | * runcmd - parse the input string, split it into separated arguments|
+// | * and then lookup and invoke some related commands/|
+// | * */|
+// source line 93 (1 lines)
+// |/***** Implementations of basic kernel monitor commands *****/|
+// source line 118 (1 lines)
+// |/* mon_help - print the information about mon_* functions */|
+// source line 129 (4 lines)
+// |/* *|
+// | * mon_kerninfo - call print_kerninfo in kern/debug/kdebug.c to|
+// | * print the memory occupancy in kernel.|
+// | * */|
+// source line 139 (4 lines)
+// |/* *|
+// | * mon_backtrace - call print_stackframe in kern/debug/kdebug.c to|
+// | * print a backtrace of the stack.|
+// | * */|
+// END ARCHIVE COMMENTS lab5_new(2).zip
+// BEGIN ARCHIVE COMMENTS lab5(2).zip
+// source line 8 (4 lines)
+// |/* *|
+// | * Simple command-line kernel monitor useful for controlling the|
+// | * kernel and exploring the system interactively.|
+// | * */|
+// source line 17 (1 lines)
+// |    // return -1 to force monitor to exit|
+// source line 27 (1 lines)
+// |/* return if kernel is panic, in kern/debug/panic.c */|
+// source line 32 (1 lines)
+// |/***** Kernel monitor command interpreter *****/|
+// source line 37 (1 lines)
+// |/* parse - parse the command buffer into whitespace-separated arguments */|
+// source line 44 (1 lines)
+// |        // find global whitespace|
+// source line 54 (1 lines)
+// |        // save and scan past next arg|
+// source line 68 (4 lines)
+// |/* *|
+// | * runcmd - parse the input string, split it into separated arguments|
+// | * and then lookup and invoke some related commands/|
+// | * */|
+// source line 93 (1 lines)
+// |/***** Implementations of basic kernel monitor commands *****/|
+// source line 118 (1 lines)
+// |/* mon_help - print the information about mon_* functions */|
+// source line 129 (4 lines)
+// |/* *|
+// | * mon_kerninfo - call print_kerninfo in kern/debug/kdebug.c to|
+// | * print the memory occupancy in kernel.|
+// | * */|
+// source line 139 (4 lines)
+// |/* *|
+// | * mon_backtrace - call print_stackframe in kern/debug/kdebug.c to|
+// | * print a backtrace of the stack.|
+// | * */|
+// END ARCHIVE COMMENTS lab5(2).zip

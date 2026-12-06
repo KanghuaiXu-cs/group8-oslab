@@ -107,3 +107,101 @@ static inline bool test_and_clear_bit(int nr, volatile void *addr) {
 }
 
 #endif /* !__LIBS_ATOMIC_H__ */
+
+// 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+// BEGIN ARCHIVE COMMENTS lab5_new(2).zip
+// source line 4 (2 lines)
+// |/* Atomic operations that C can't guarantee us. Useful for resource counting|
+// | * etc.. */|
+// source line 48 (1 lines)
+// |/* Bitmask modifiers */|
+// source line 52 (8 lines)
+// |/* *|
+// | * set_bit - Atomically set a bit in memory|
+// | * @nr:     the bit to set|
+// | * @addr:   the address to start counting from|
+// | *|
+// | * Note that @nr may be almost arbitrarily large; this function is not|
+// | * restricted to acting on a single-word quantity.|
+// | * */|
+// source line 64 (5 lines)
+// |/* *|
+// | * clear_bit - Atomically clears a bit in memory|
+// | * @nr:     the bit to clear|
+// | * @addr:   the address to start counting from|
+// | * */|
+// source line 73 (5 lines)
+// |/* *|
+// | * change_bit - Atomically toggle a bit in memory|
+// | * @nr:     the bit to change|
+// | * @addr:   the address to start counting from|
+// | * */|
+// source line 82 (5 lines)
+// |/* *|
+// | * test_bit - Determine whether a bit is set|
+// | * @nr:     the bit to test|
+// | * @addr:   the address to count from|
+// | * */|
+// source line 91 (5 lines)
+// |/* *|
+// | * test_and_set_bit - Atomically set a bit and return its old value|
+// | * @nr:     the bit to set|
+// | * @addr:   the address to count from|
+// | * */|
+// source line 100 (5 lines)
+// |/* *|
+// | * test_and_clear_bit - Atomically clear a bit and return its old value|
+// | * @nr:     the bit to clear|
+// | * @addr:   the address to count from|
+// | * */|
+// source line 109 (1 lines)
+// |/* !__LIBS_ATOMIC_H__ */|
+// END ARCHIVE COMMENTS lab5_new(2).zip
+// BEGIN ARCHIVE COMMENTS lab5(2).zip
+// source line 4 (2 lines)
+// |/* Atomic operations that C can't guarantee us. Useful for resource counting|
+// | * etc.. */|
+// source line 48 (1 lines)
+// |/* Bitmask modifiers */|
+// source line 52 (8 lines)
+// |/* *|
+// | * set_bit - Atomically set a bit in memory|
+// | * @nr:     the bit to set|
+// | * @addr:   the address to start counting from|
+// | *|
+// | * Note that @nr may be almost arbitrarily large; this function is not|
+// | * restricted to acting on a single-word quantity.|
+// | * */|
+// source line 64 (5 lines)
+// |/* *|
+// | * clear_bit - Atomically clears a bit in memory|
+// | * @nr:     the bit to clear|
+// | * @addr:   the address to start counting from|
+// | * */|
+// source line 73 (5 lines)
+// |/* *|
+// | * change_bit - Atomically toggle a bit in memory|
+// | * @nr:     the bit to change|
+// | * @addr:   the address to start counting from|
+// | * */|
+// source line 82 (5 lines)
+// |/* *|
+// | * test_bit - Determine whether a bit is set|
+// | * @nr:     the bit to test|
+// | * @addr:   the address to count from|
+// | * */|
+// source line 91 (5 lines)
+// |/* *|
+// | * test_and_set_bit - Atomically set a bit and return its old value|
+// | * @nr:     the bit to set|
+// | * @addr:   the address to count from|
+// | * */|
+// source line 100 (5 lines)
+// |/* *|
+// | * test_and_clear_bit - Atomically clear a bit and return its old value|
+// | * @nr:     the bit to clear|
+// | * @addr:   the address to count from|
+// | * */|
+// source line 109 (1 lines)
+// |/* !__LIBS_ATOMIC_H__ */|
+// END ARCHIVE COMMENTS lab5(2).zip

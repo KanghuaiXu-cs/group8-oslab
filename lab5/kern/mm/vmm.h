@@ -109,3 +109,77 @@ unlock_mm(struct mm_struct *mm)
 }
 
 #endif /* !__KERN_MM_VMM_H__ */
+
+// 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+// BEGIN ARCHIVE COMMENTS lab5_new(2).zip
+// source line 9 (1 lines)
+// |// pre define|
+// source line 12 (1 lines)
+// |// the virtual continuous memory area(vma), [vm_start, vm_end),|
+// source line 13 (1 lines)
+// |// addr belong to a vma means  vma.vm_start<= addr <vma.vm_end|
+// source line 16 (1 lines)
+// |// the set of vma using the same PDT|
+// source line 17 (1 lines)
+// |// start addr of vma|
+// source line 18 (1 lines)
+// |// end addr of vma, not include the vm_end itself|
+// source line 19 (1 lines)
+// |// flags of vma|
+// source line 20 (1 lines)
+// |// linear list link which sorted by start addr of vma|
+// source line 31 (1 lines)
+// |// the control struct for a set of vma using the same PDT|
+// source line 34 (1 lines)
+// |// linear list link which sorted by start addr of vma|
+// source line 35 (1 lines)
+// |// current accessed vma, used for speed purpose|
+// source line 36 (1 lines)
+// |// the PDT of these vma|
+// source line 37 (1 lines)
+// |// the count of these vma|
+// source line 38 (1 lines)
+// |// the private data for swap manager|
+// source line 39 (1 lines)
+// |// the number ofprocess which shared the mm|
+// source line 40 (1 lines)
+// |// mutex for using dup_mmap fun to duplicat the mm|
+// source line 111 (1 lines)
+// |/* !__KERN_MM_VMM_H__ */|
+// END ARCHIVE COMMENTS lab5_new(2).zip
+// BEGIN ARCHIVE COMMENTS lab5(2).zip
+// source line 9 (1 lines)
+// |// pre define|
+// source line 12 (1 lines)
+// |// the virtual continuous memory area(vma), [vm_start, vm_end),|
+// source line 13 (1 lines)
+// |// addr belong to a vma means  vma.vm_start<= addr <vma.vm_end|
+// source line 16 (1 lines)
+// |// the set of vma using the same PDT|
+// source line 17 (1 lines)
+// |// start addr of vma|
+// source line 18 (1 lines)
+// |// end addr of vma, not include the vm_end itself|
+// source line 19 (1 lines)
+// |// flags of vma|
+// source line 20 (1 lines)
+// |// linear list link which sorted by start addr of vma|
+// source line 31 (1 lines)
+// |// the control struct for a set of vma using the same PDT|
+// source line 34 (1 lines)
+// |// linear list link which sorted by start addr of vma|
+// source line 35 (1 lines)
+// |// current accessed vma, used for speed purpose|
+// source line 36 (1 lines)
+// |// the PDT of these vma|
+// source line 37 (1 lines)
+// |// the count of these vma|
+// source line 38 (1 lines)
+// |// the private data for swap manager|
+// source line 39 (1 lines)
+// |// the number ofprocess which shared the mm|
+// source line 40 (1 lines)
+// |// mutex for using dup_mmap fun to duplicat the mm|
+// source line 111 (1 lines)
+// |/* !__KERN_MM_VMM_H__ */|
+// END ARCHIVE COMMENTS lab5(2).zip

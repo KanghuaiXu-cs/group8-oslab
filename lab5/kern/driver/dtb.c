@@ -148,3 +148,113 @@ uint64_t get_memory_base(void) {
 uint64_t get_memory_size(void) {
     return memory_size;
 }
+
+// 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+// BEGIN ARCHIVE COMMENTS lab5_new(2).zip
+// source line 7 (1 lines)
+// |// 设备树头部结构|
+// source line 9 (1 lines)
+// |// 0xd00dfeed (big-endian)|
+// source line 10 (1 lines)
+// |// 整个DTB的大小|
+// source line 11 (1 lines)
+// |// 结构体部分的偏移|
+// source line 12 (1 lines)
+// |// 字符串部分的偏移|
+// source line 13 (1 lines)
+// |// 内存保留映射的偏移|
+// source line 14 (1 lines)
+// |// DTB版本|
+// source line 15 (1 lines)
+// |// 最后兼容版本|
+// source line 16 (1 lines)
+// |// 启动CPU的物理ID|
+// source line 17 (1 lines)
+// |// 字符串部分大小|
+// source line 18 (1 lines)
+// |// 结构体部分大小|
+// source line 21 (1 lines)
+// |// FDT token定义|
+// source line 28 (1 lines)
+// |// 字节序转换函数|
+// source line 39 (1 lines)
+// |// 简化的内存信息提取函数|
+// source line 58 (1 lines)
+// |                // 检查是否是memory节点|
+// source line 63 (1 lines)
+// |                // 跳过节点名（4字节对齐）|
+// source line 78 (1 lines)
+// |                // 在memory节点中查找reg属性|
+// source line 83 (1 lines)
+// |// 成功找到|
+// source line 86 (1 lines)
+// |                // 跳过属性数据（4字节对齐）|
+// source line 95 (1 lines)
+// |// 没有找到|
+// source line 98 (1 lines)
+// |// 错误|
+// source line 103 (1 lines)
+// |// 保存解析出的系统物理内存信息|
+// source line 117 (1 lines)
+// |    // 转换为虚拟地址|
+// source line 121 (1 lines)
+// |    // 验证DTB|
+// source line 128 (1 lines)
+// |    // 提取内存信息|
+// source line 135 (1 lines)
+// |        // 保存到全局变量，供 PMM 查询|
+// END ARCHIVE COMMENTS lab5_new(2).zip
+// BEGIN ARCHIVE COMMENTS lab5(2).zip
+// source line 7 (1 lines)
+// |// 设备树头部结构|
+// source line 9 (1 lines)
+// |// 0xd00dfeed (big-endian)|
+// source line 10 (1 lines)
+// |// 整个DTB的大小|
+// source line 11 (1 lines)
+// |// 结构体部分的偏移|
+// source line 12 (1 lines)
+// |// 字符串部分的偏移|
+// source line 13 (1 lines)
+// |// 内存保留映射的偏移|
+// source line 14 (1 lines)
+// |// DTB版本|
+// source line 15 (1 lines)
+// |// 最后兼容版本|
+// source line 16 (1 lines)
+// |// 启动CPU的物理ID|
+// source line 17 (1 lines)
+// |// 字符串部分大小|
+// source line 18 (1 lines)
+// |// 结构体部分大小|
+// source line 21 (1 lines)
+// |// FDT token定义|
+// source line 28 (1 lines)
+// |// 字节序转换函数|
+// source line 39 (1 lines)
+// |// 简化的内存信息提取函数|
+// source line 58 (1 lines)
+// |                // 检查是否是memory节点|
+// source line 63 (1 lines)
+// |                // 跳过节点名（4字节对齐）|
+// source line 78 (1 lines)
+// |                // 在memory节点中查找reg属性|
+// source line 83 (1 lines)
+// |// 成功找到|
+// source line 86 (1 lines)
+// |                // 跳过属性数据（4字节对齐）|
+// source line 95 (1 lines)
+// |// 没有找到|
+// source line 98 (1 lines)
+// |// 错误|
+// source line 103 (1 lines)
+// |// 保存解析出的系统物理内存信息|
+// source line 117 (1 lines)
+// |    // 转换为虚拟地址|
+// source line 121 (1 lines)
+// |    // 验证DTB|
+// source line 128 (1 lines)
+// |    // 提取内存信息|
+// source line 135 (1 lines)
+// |        // 保存到全局变量，供 PMM 查询|
+// END ARCHIVE COMMENTS lab5(2).zip

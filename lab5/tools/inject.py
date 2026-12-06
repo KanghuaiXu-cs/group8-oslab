@@ -167,3 +167,45 @@ insert_at_function_end(proc, "proc_init", "test_lab5_process_create();")
 insert_at_function_start(proc, "init_main", "test_lab5_syscall();\ntest_lab5_process_control();")
 
 print("lab5 injection complete")
+
+# 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+# BEGIN ARCHIVE COMMENTS lab5_new(2).zip
+# source line 1 (1 lines)
+# |#!/usr/bin/env python3|
+# source line 2 (9 lines)
+# |"""Inject Lab5 grading tests into a temporary student-tree copy.|
+# ||
+# |Tests are intentionally inserted only at function boundaries:|
+# |  * proc_init: function tail|
+# |  * init_main: function entry|
+# ||
+# |The injector does not depend on implementation-specific statements such as|
+# |"ret = 0", comments, labels, or a particular final call in a function.|
+# |"""|
+# source line 41 (5 lines)
+# |    """Return (declaration_start, opening_brace, closing_brace_end).|
+# ||
+# |    The brace scan ignores comments, strings, and character literals, so the|
+# |    matching brace remains correct in functions containing nested blocks.|
+# |    """|
+# END ARCHIVE COMMENTS lab5_new(2).zip
+# BEGIN ARCHIVE COMMENTS lab5(2).zip
+# source line 1 (1 lines)
+# |#!/usr/bin/env python3|
+# source line 2 (9 lines)
+# |"""Inject Lab5 grading tests into a temporary student-tree copy.|
+# ||
+# |Tests are intentionally inserted only at function boundaries:|
+# |  * proc_init: function tail|
+# |  * init_main: function entry|
+# ||
+# |The injector does not depend on implementation-specific statements such as|
+# |"ret = 0", comments, labels, or a particular final call in a function.|
+# |"""|
+# source line 41 (5 lines)
+# |    """Return (declaration_start, opening_brace, closing_brace_end).|
+# ||
+# |    The brace scan ignores comments, strings, and character literals, so the|
+# |    matching brace remains correct in functions containing nested blocks.|
+# |    """|
+# END ARCHIVE COMMENTS lab5(2).zip

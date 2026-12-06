@@ -136,3 +136,61 @@ forkrets:
     # set stack to this new process's trapframe
     move sp, a0
     j __trapret
+
+// 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+// BEGIN ARCHIVE COMMENTS lab5_new(2).zip
+// source line 9 (1 lines)
+// |    # If coming from userspace, preserve the user stack pointer and load|
+// source line 10 (1 lines)
+// |    # the kernel stack pointer. If we came from the kernel, sscratch|
+// source line 11 (1 lines)
+// |    # will contain 0, and we should continue on the current stack.|
+// source line 19 (1 lines)
+// |    # save x registers|
+// source line 52 (1 lines)
+// |    # get sr, epc, tval, cause|
+// source line 53 (1 lines)
+// |    # Set sscratch register to 0, so that if a recursive exception|
+// source line 54 (1 lines)
+// |    # occurs, the exception vector knows it came from the kernel|
+// source line 70 (1 lines)
+// |    # 先恢复 sstatus/sepc|
+// source line 74 (1 lines)
+// |    # 如果是从 U 态返回，需要把内核栈顶保存到 sscratch，|
+// source line 75 (1 lines)
+// |    # 供下一次从用户态陷入时 SAVE_ALL 切换栈使用。|
+// source line 86 (1 lines)
+// |    # 恢复通用寄存器，x2(sp) 最后恢复|
+// source line 130 (1 lines)
+// |    # return from supervisor call|
+// source line 135 (1 lines)
+// |    # set stack to this new process's trapframe|
+// END ARCHIVE COMMENTS lab5_new(2).zip
+// BEGIN ARCHIVE COMMENTS lab5(2).zip
+// source line 9 (1 lines)
+// |    # If coming from userspace, preserve the user stack pointer and load|
+// source line 10 (1 lines)
+// |    # the kernel stack pointer. If we came from the kernel, sscratch|
+// source line 11 (1 lines)
+// |    # will contain 0, and we should continue on the current stack.|
+// source line 19 (1 lines)
+// |    # save x registers|
+// source line 52 (1 lines)
+// |    # get sr, epc, tval, cause|
+// source line 53 (1 lines)
+// |    # Set sscratch register to 0, so that if a recursive exception|
+// source line 54 (1 lines)
+// |    # occurs, the exception vector knows it came from the kernel|
+// source line 71 (1 lines)
+// |    # 先恢复 sstatus/sepc|
+// source line 75 (1 lines)
+// |    # 如果是从 U 态返回，需要把内核栈顶保存到 sscratch，|
+// source line 76 (1 lines)
+// |    # 供下一次从用户态陷入时 SAVE_ALL 切换栈使用。|
+// source line 87 (1 lines)
+// |    # 恢复通用寄存器，x2(sp) 最后恢复|
+// source line 131 (1 lines)
+// |    # return from supervisor call|
+// source line 136 (1 lines)
+// |    # set stack to this new process's trapframe|
+// END ARCHIVE COMMENTS lab5(2).zip

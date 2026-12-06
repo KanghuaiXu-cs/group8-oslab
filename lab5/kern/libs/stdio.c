@@ -77,3 +77,79 @@ int getchar(void)
         /* do nothing */;
     return c;
 }
+
+// 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+// BEGIN ARCHIVE COMMENTS lab5_new(2).zip
+// source line 5 (1 lines)
+// |/* HIGH level console I/O */|
+// source line 7 (4 lines)
+// |/* *|
+// | * cputch - writes a single character @c to stdout, and it will|
+// | * increace the value of counter pointed by @cnt.|
+// | * */|
+// source line 18 (9 lines)
+// |/* *|
+// | * vcprintf - format a string and writes it to stdout|
+// | *|
+// | * The return value is the number of characters which would be|
+// | * written to stdout.|
+// | *|
+// | * Call this function if you are already dealing with a va_list.|
+// | * Or you probably want cprintf() instead.|
+// | * */|
+// source line 34 (6 lines)
+// |/* *|
+// | * cprintf - formats a string and writes it to stdout|
+// | *|
+// | * The return value is the number of characters which would be|
+// | * written to stdout.|
+// | * */|
+// source line 50 (1 lines)
+// |/* cputchar - writes a single character to stdout */|
+// source line 56 (4 lines)
+// |/* *|
+// | * cputs- writes the string pointed by @str to stdout and|
+// | * appends a newline character.|
+// | * */|
+// source line 72 (1 lines)
+// |/* getchar - reads a single non-zero character from stdin */|
+// source line 77 (1 lines)
+// |        /* do nothing */|
+// END ARCHIVE COMMENTS lab5_new(2).zip
+// BEGIN ARCHIVE COMMENTS lab5(2).zip
+// source line 5 (1 lines)
+// |/* HIGH level console I/O */|
+// source line 7 (4 lines)
+// |/* *|
+// | * cputch - writes a single character @c to stdout, and it will|
+// | * increace the value of counter pointed by @cnt.|
+// | * */|
+// source line 18 (9 lines)
+// |/* *|
+// | * vcprintf - format a string and writes it to stdout|
+// | *|
+// | * The return value is the number of characters which would be|
+// | * written to stdout.|
+// | *|
+// | * Call this function if you are already dealing with a va_list.|
+// | * Or you probably want cprintf() instead.|
+// | * */|
+// source line 34 (6 lines)
+// |/* *|
+// | * cprintf - formats a string and writes it to stdout|
+// | *|
+// | * The return value is the number of characters which would be|
+// | * written to stdout.|
+// | * */|
+// source line 50 (1 lines)
+// |/* cputchar - writes a single character to stdout */|
+// source line 56 (4 lines)
+// |/* *|
+// | * cputs- writes the string pointed by @str to stdout and|
+// | * appends a newline character.|
+// | * */|
+// source line 72 (1 lines)
+// |/* getchar - reads a single non-zero character from stdin */|
+// source line 77 (1 lines)
+// |        /* do nothing */|
+// END ARCHIVE COMMENTS lab5(2).zip

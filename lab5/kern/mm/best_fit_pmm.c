@@ -278,3 +278,57 @@ const struct pmm_manager best_fit_pmm_manager = {
     .nr_free_pages = best_fit_nr_free_pages,
     .check = best_fit_check,
 };
+
+// 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+// BEGIN ARCHIVE COMMENTS lab5_new(2).zip
+// source line 7 (1 lines)
+// |//lab2 请补充你在lab2中的代码|
+// source line 8 (1 lines)
+// |//lab2 function2-2 2510538|
+// source line 57 (1 lines)
+// |// 当前找到的最小匹配块大小|
+// source line 58 (1 lines)
+// |    // 与 first-fit 的唯一区别：遍历所有空闲块，取 property >= n 中 property 最小的|
+// source line 109 (1 lines)
+// |    // 向前合并：前驱块末尾恰好衔接 base|
+// source line 121 (1 lines)
+// |    // 向后合并：base 末尾恰好衔接后继块|
+// source line 189 (1 lines)
+// |// LAB2: below code is used to check the best fit allocation algorithm (your EXERCISE 1) |
+// source line 190 (1 lines)
+// |// NOTICE: You SHOULD NOT CHANGE basic_check, default_check functions!|
+// source line 229 (1 lines)
+// |    // * - - * -|
+// source line 234 (1 lines)
+// |    // * - - * *|
+// source line 236 (1 lines)
+// |// best fit feature|
+// source line 271 (1 lines)
+// |// 注册结构体必须放在 best_fit_check 定义之后（否则引用到未声明的标识符）|
+// END ARCHIVE COMMENTS lab5_new(2).zip
+// BEGIN ARCHIVE COMMENTS lab5(2).zip
+// source line 7 (1 lines)
+// |// lab2 Best-Fit 分配器|
+// source line 8 (1 lines)
+// |//lab2 function2-2 2510538|
+// source line 57 (1 lines)
+// |// 当前找到的最小匹配块大小|
+// source line 58 (1 lines)
+// |    // 与 first-fit 的唯一区别：遍历所有空闲块，取 property >= n 中 property 最小的|
+// source line 109 (1 lines)
+// |    // 向前合并：前驱块末尾恰好衔接 base|
+// source line 121 (1 lines)
+// |    // 向后合并：base 末尾恰好衔接后继块|
+// source line 189 (1 lines)
+// |// LAB2: below code is used to check the best fit allocation algorithm (your EXERCISE 1)|
+// source line 190 (1 lines)
+// |// NOTICE: You SHOULD NOT CHANGE basic_check, default_check functions!|
+// source line 229 (1 lines)
+// |    // * - - * -|
+// source line 234 (1 lines)
+// |    // * - - * *|
+// source line 236 (1 lines)
+// |// best fit feature|
+// source line 271 (1 lines)
+// |// 注册结构体必须放在 best_fit_check 定义之后（否则引用到未声明的标识符）|
+// END ARCHIVE COMMENTS lab5(2).zip

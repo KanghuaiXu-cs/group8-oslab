@@ -92,3 +92,73 @@ read_packet = $(foreach p,$(call packetname,$(1)),$($(p)))
 add_dependency = $(eval $(1): $(2))
 
 finish_all = $(eval $(call do_finish_all))
+
+# 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+# BEGIN ARCHIVE COMMENTS lab5_new(2).zip
+# source line 4 (1 lines)
+# |# -------------------- function begin --------------------|
+# source line 6 (1 lines)
+# |# list all files in some directories: (#directories, #types)|
+# source line 10 (1 lines)
+# |# get .o obj files: (#files[, packet])|
+# source line 14 (1 lines)
+# |# get .d dependency files: (#files[, packet])|
+# source line 19 (1 lines)
+# |# change $(name) to $(OBJPREFIX)$(name): (#names)|
+# source line 22 (1 lines)
+# |# cc compile template, generate rule for dep, obj: (file, cc[, flags, dir])|
+# source line 32 (1 lines)
+# |# compile file: (#files, cc[, flags, dir])|
+# source line 37 (1 lines)
+# |# add files to packet: (#files, cc[, flags, packet, dir])|
+# source line 48 (1 lines)
+# |# add objs to packet: (#objs, packet)|
+# source line 57 (1 lines)
+# |# add packets and objs to target (target, #packes, #objs[, cc, flags])|
+# source line 70 (1 lines)
+# |# finish all|
+# source line 77 (1 lines)
+# |# --------------------  function end  --------------------|
+# source line 78 (1 lines)
+# |# compile file: (#files, cc[, flags, dir])|
+# source line 81 (1 lines)
+# |# add files to packet: (#files, cc[, flags, packet, dir])|
+# source line 84 (1 lines)
+# |# add objs to packet: (#objs, packet)|
+# source line 87 (1 lines)
+# |# add packets and objs to target (target, #packes, #objs, cc, [, flags])|
+# END ARCHIVE COMMENTS lab5_new(2).zip
+# BEGIN ARCHIVE COMMENTS lab5(2).zip
+# source line 4 (1 lines)
+# |# -------------------- function begin --------------------|
+# source line 6 (1 lines)
+# |# list all files in some directories: (#directories, #types)|
+# source line 10 (1 lines)
+# |# get .o obj files: (#files[, packet])|
+# source line 14 (1 lines)
+# |# get .d dependency files: (#files[, packet])|
+# source line 19 (1 lines)
+# |# change $(name) to $(OBJPREFIX)$(name): (#names)|
+# source line 22 (1 lines)
+# |# cc compile template, generate rule for dep, obj: (file, cc[, flags, dir])|
+# source line 32 (1 lines)
+# |# compile file: (#files, cc[, flags, dir])|
+# source line 37 (1 lines)
+# |# add files to packet: (#files, cc[, flags, packet, dir])|
+# source line 48 (1 lines)
+# |# add objs to packet: (#objs, packet)|
+# source line 57 (1 lines)
+# |# add packets and objs to target (target, #packes, #objs[, cc, flags])|
+# source line 70 (1 lines)
+# |# finish all|
+# source line 77 (1 lines)
+# |# --------------------  function end  --------------------|
+# source line 78 (1 lines)
+# |# compile file: (#files, cc[, flags, dir])|
+# source line 81 (1 lines)
+# |# add files to packet: (#files, cc[, flags, packet, dir])|
+# source line 84 (1 lines)
+# |# add objs to packet: (#objs, packet)|
+# source line 87 (1 lines)
+# |# add packets and objs to target (target, #packes, #objs, cc, [, flags])|
+# END ARCHIVE COMMENTS lab5(2).zip

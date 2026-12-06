@@ -443,3 +443,61 @@ run_test -prog 'forktest'   -check default_check                \
     ! - 'user panic at .*'
 
 show_final
+
+# 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+# BEGIN ARCHIVE COMMENTS lab5_new(2).zip
+# source line 1 (1 lines)
+# |#!/bin/sh|
+# source line 13 (1 lines)
+# |## make & makeopts|
+# source line 27 (1 lines)
+# |## command tools|
+# source line 35 (1 lines)
+# |## symbol table|
+# source line 38 (1 lines)
+# |## gdb & gdbopts|
+# source line 44 (1 lines)
+# |## qemu & qemuopts|
+# source line 55 (1 lines)
+# |## default variables|
+# source line 65 (1 lines)
+# |## default functions|
+# source line 308 (1 lines)
+# |## kernel image|
+# source line 311 (1 lines)
+# |## swap image|
+# source line 314 (1 lines)
+# |## set default qemu-options|
+# source line 317 (1 lines)
+# |## set break-function, default is readline|
+# source line 338 (1 lines)
+# |## check now!!|
+# END ARCHIVE COMMENTS lab5_new(2).zip
+# BEGIN ARCHIVE COMMENTS lab5(2).zip
+# source line 1 (1 lines)
+# |#!/bin/sh|
+# source line 13 (1 lines)
+# |## make & makeopts|
+# source line 26 (1 lines)
+# |## command tools|
+# source line 34 (1 lines)
+# |## symbol table|
+# source line 37 (1 lines)
+# |## gdb & gdbopts|
+# source line 43 (1 lines)
+# |## qemu & qemuopts|
+# source line 54 (1 lines)
+# |## default variables|
+# source line 64 (1 lines)
+# |## default functions|
+# source line 310 (1 lines)
+# |## kernel image|
+# source line 313 (1 lines)
+# |## swap image|
+# source line 316 (1 lines)
+# |## set default qemu-options|
+# source line 319 (1 lines)
+# |## set break-function, default is readline|
+# source line 340 (1 lines)
+# |## check now!!|
+# END ARCHIVE COMMENTS lab5(2).zip

@@ -346,3 +346,287 @@ vsnprintf(char *str, size_t size, const char *fmt, va_list ap) {
     *b.buf = '\0';
     return b.cnt;
 }
+
+// 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+// BEGIN ARCHIVE COMMENTS lab5_new(2).zip
+// source line 7 (9 lines)
+// |/* *|
+// | * Space or zero padding and a field width are supported for the numeric|
+// | * formats only.|
+// | *|
+// | * The special format %e takes an integer error code|
+// | * and prints a string describing the error.|
+// | * The integer may be positive or negative,|
+// | * so that -E_NO_MEM and E_NO_MEM are equivalent.|
+// | * */|
+// source line 30 (9 lines)
+// |/* *|
+// | * printnum - print a number (base <= 16) in reverse order|
+// | * @putch:      specified putch function, print a single character|
+// | * @putdat:     used by @putch function|
+// | * @num:        the number will be printed|
+// | * @base:       base for print, must be in [1, 16]|
+// | * @width:      maximum number of digits, if the actual width is less than @width, use @padc instead|
+// | * @padc:       character that padded on the left if the actual width is less than @width|
+// | * */|
+// source line 45 (1 lines)
+// |    // first recursively print all preceding (more significant) digits|
+// source line 49 (1 lines)
+// |        // print any needed pad characters before first digit|
+// source line 53 (1 lines)
+// |    // then print this (the least significant) digit|
+// source line 56 (1 lines)
+// |    // Crashes if num >= base. No idea what going on here|
+// source line 57 (1 lines)
+// |    // Here is a quick fix|
+// source line 58 (1 lines)
+// |    // update: Stack grows downward and destory the SBI|
+// source line 59 (1 lines)
+// |    // sbi_console_putchar("0123456789abcdef"[mod]);|
+// source line 60 (1 lines)
+// |    // (*(int *)putdat)++;|
+// source line 63 (5 lines)
+// |/* *|
+// | * getuint - get an unsigned int of various possible sizes from a varargs list|
+// | * @ap:         a varargs list pointer|
+// | * @lflag:      determines the size of the vararg that @ap points to|
+// | * */|
+// source line 81 (5 lines)
+// |/* *|
+// | * getint - same as getuint but signed, we can't use getuint because of sign extension|
+// | * @ap:         a varargs list pointer|
+// | * @lflag:      determines the size of the vararg that @ap points to|
+// | * */|
+// source line 99 (6 lines)
+// |/* *|
+// | * printfmt - format a string and print it by using putch|
+// | * @putch:      specified putch function, print a single character|
+// | * @putdat:     used by @putch function|
+// | * @fmt:        the format string to use|
+// | * */|
+// source line 114 (11 lines)
+// |/* *|
+// | * vprintfmt - format a string and print it by using putch, it's called with a va_list|
+// | * instead of a variable number of arguments|
+// | * @putch:      specified putch function, print a single character|
+// | * @putdat:     used by @putch function|
+// | * @fmt:        the format string to use|
+// | * @ap:         arguments for the format string|
+// | *|
+// | * Call this function if you are already dealing with a va_list.|
+// | * Or you probably want printfmt() instead.|
+// | * */|
+// source line 140 (1 lines)
+// |        // Process a %-escape sequence|
+// source line 148 (1 lines)
+// |        // flag to pad on the right|
+// source line 153 (1 lines)
+// |        // flag to pad with 0's instead of spaces|
+// source line 158 (1 lines)
+// |        // width field|
+// source line 187 (1 lines)
+// |        // long flag (doubled for long long)|
+// source line 192 (1 lines)
+// |        // character|
+// source line 197 (1 lines)
+// |        // error message|
+// source line 211 (1 lines)
+// |        // string|
+// source line 234 (1 lines)
+// |        // (signed) decimal|
+// source line 244 (1 lines)
+// |        // unsigned decimal|
+// source line 250 (1 lines)
+// |        // (unsigned) octal|
+// source line 256 (1 lines)
+// |        // pointer|
+// source line 264 (1 lines)
+// |        // (unsigned) hexadecimal|
+// source line 272 (1 lines)
+// |        // escaped '%' character|
+// source line 277 (1 lines)
+// |        // unrecognized escape sequence - just print it literally|
+// source line 281 (1 lines)
+// |                /* do nothing */|
+// source line 287 (1 lines)
+// |/* sprintbuf is used to save enough information of a buffer */|
+// source line 289 (1 lines)
+// |// address pointer points to the first unused memory|
+// source line 290 (1 lines)
+// |// points the end of the buffer|
+// source line 291 (1 lines)
+// |// the number of characters that have been placed in this buffer|
+// source line 294 (5 lines)
+// |/* *|
+// | * sprintputch - 'print' a single character in a buffer|
+// | * @ch:         the character will be printed|
+// | * @b:          the buffer to place the character @ch|
+// | * */|
+// source line 307 (6 lines)
+// |/* *|
+// | * snprintf - format a string and place it in a buffer|
+// | * @str:        the buffer to place the result into|
+// | * @size:       the size of buffer, including the trailing null space|
+// | * @fmt:        the format string to use|
+// | * */|
+// source line 323 (14 lines)
+// |/* *|
+// | * vsnprintf - format a string and place it in a buffer, it's called with a va_list|
+// | * instead of a variable number of arguments|
+// | * @str:        the buffer to place the result into|
+// | * @size:       the size of buffer, including the trailing null space|
+// | * @fmt:        the format string to use|
+// | * @ap:         arguments for the format string|
+// | *|
+// | * The return value is the number of characters which would be generated for the|
+// | * given input, excluding the trailing '\0'.|
+// | *|
+// | * Call this function if you are already dealing with a va_list.|
+// | * Or you probably want snprintf() instead.|
+// | * */|
+// source line 343 (1 lines)
+// |    // print the string to the buffer|
+// source line 345 (1 lines)
+// |    // null terminate the buffer|
+// END ARCHIVE COMMENTS lab5_new(2).zip
+// BEGIN ARCHIVE COMMENTS lab5(2).zip
+// source line 7 (9 lines)
+// |/* *|
+// | * Space or zero padding and a field width are supported for the numeric|
+// | * formats only.|
+// | *|
+// | * The special format %e takes an integer error code|
+// | * and prints a string describing the error.|
+// | * The integer may be positive or negative,|
+// | * so that -E_NO_MEM and E_NO_MEM are equivalent.|
+// | * */|
+// source line 30 (9 lines)
+// |/* *|
+// | * printnum - print a number (base <= 16) in reverse order|
+// | * @putch:      specified putch function, print a single character|
+// | * @putdat:     used by @putch function|
+// | * @num:        the number will be printed|
+// | * @base:       base for print, must be in [1, 16]|
+// | * @width:      maximum number of digits, if the actual width is less than @width, use @padc instead|
+// | * @padc:       character that padded on the left if the actual width is less than @width|
+// | * */|
+// source line 45 (1 lines)
+// |    // first recursively print all preceding (more significant) digits|
+// source line 49 (1 lines)
+// |        // print any needed pad characters before first digit|
+// source line 53 (1 lines)
+// |    // then print this (the least significant) digit|
+// source line 56 (1 lines)
+// |    // Crashes if num >= base. No idea what going on here|
+// source line 57 (1 lines)
+// |    // Here is a quick fix|
+// source line 58 (1 lines)
+// |    // update: Stack grows downward and destory the SBI|
+// source line 59 (1 lines)
+// |    // sbi_console_putchar("0123456789abcdef"[mod]);|
+// source line 60 (1 lines)
+// |    // (*(int *)putdat)++;|
+// source line 63 (5 lines)
+// |/* *|
+// | * getuint - get an unsigned int of various possible sizes from a varargs list|
+// | * @ap:         a varargs list pointer|
+// | * @lflag:      determines the size of the vararg that @ap points to|
+// | * */|
+// source line 81 (5 lines)
+// |/* *|
+// | * getint - same as getuint but signed, we can't use getuint because of sign extension|
+// | * @ap:         a varargs list pointer|
+// | * @lflag:      determines the size of the vararg that @ap points to|
+// | * */|
+// source line 99 (6 lines)
+// |/* *|
+// | * printfmt - format a string and print it by using putch|
+// | * @putch:      specified putch function, print a single character|
+// | * @putdat:     used by @putch function|
+// | * @fmt:        the format string to use|
+// | * */|
+// source line 114 (11 lines)
+// |/* *|
+// | * vprintfmt - format a string and print it by using putch, it's called with a va_list|
+// | * instead of a variable number of arguments|
+// | * @putch:      specified putch function, print a single character|
+// | * @putdat:     used by @putch function|
+// | * @fmt:        the format string to use|
+// | * @ap:         arguments for the format string|
+// | *|
+// | * Call this function if you are already dealing with a va_list.|
+// | * Or you probably want printfmt() instead.|
+// | * */|
+// source line 140 (1 lines)
+// |        // Process a %-escape sequence|
+// source line 148 (1 lines)
+// |        // flag to pad on the right|
+// source line 153 (1 lines)
+// |        // flag to pad with 0's instead of spaces|
+// source line 158 (1 lines)
+// |        // width field|
+// source line 187 (1 lines)
+// |        // long flag (doubled for long long)|
+// source line 192 (1 lines)
+// |        // character|
+// source line 197 (1 lines)
+// |        // error message|
+// source line 211 (1 lines)
+// |        // string|
+// source line 234 (1 lines)
+// |        // (signed) decimal|
+// source line 244 (1 lines)
+// |        // unsigned decimal|
+// source line 250 (1 lines)
+// |        // (unsigned) octal|
+// source line 256 (1 lines)
+// |        // pointer|
+// source line 264 (1 lines)
+// |        // (unsigned) hexadecimal|
+// source line 272 (1 lines)
+// |        // escaped '%' character|
+// source line 277 (1 lines)
+// |        // unrecognized escape sequence - just print it literally|
+// source line 281 (1 lines)
+// |                /* do nothing */|
+// source line 287 (1 lines)
+// |/* sprintbuf is used to save enough information of a buffer */|
+// source line 289 (1 lines)
+// |// address pointer points to the first unused memory|
+// source line 290 (1 lines)
+// |// points the end of the buffer|
+// source line 291 (1 lines)
+// |// the number of characters that have been placed in this buffer|
+// source line 294 (5 lines)
+// |/* *|
+// | * sprintputch - 'print' a single character in a buffer|
+// | * @ch:         the character will be printed|
+// | * @b:          the buffer to place the character @ch|
+// | * */|
+// source line 307 (6 lines)
+// |/* *|
+// | * snprintf - format a string and place it in a buffer|
+// | * @str:        the buffer to place the result into|
+// | * @size:       the size of buffer, including the trailing null space|
+// | * @fmt:        the format string to use|
+// | * */|
+// source line 323 (14 lines)
+// |/* *|
+// | * vsnprintf - format a string and place it in a buffer, it's called with a va_list|
+// | * instead of a variable number of arguments|
+// | * @str:        the buffer to place the result into|
+// | * @size:       the size of buffer, including the trailing null space|
+// | * @fmt:        the format string to use|
+// | * @ap:         arguments for the format string|
+// | *|
+// | * The return value is the number of characters which would be generated for the|
+// | * given input, excluding the trailing '\0'.|
+// | *|
+// | * Call this function if you are already dealing with a va_list.|
+// | * Or you probably want snprintf() instead.|
+// | * */|
+// source line 343 (1 lines)
+// |    // print the string to the buffer|
+// source line 345 (1 lines)
+// |    // null terminate the buffer|
+// END ARCHIVE COMMENTS lab5(2).zip

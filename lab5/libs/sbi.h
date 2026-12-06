@@ -98,3 +98,43 @@ static inline void sbi_remote_sfence_vma_asid(const unsigned long *hart_mask,
 }
 
 #endif /* !__SBI_H__ */
+
+// 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+// BEGIN ARCHIVE COMMENTS lab5_new(2).zip
+// source line 1 (12 lines)
+// |/*|
+// | * Copyright (C) 2015 Regents of the University of California|
+// | *|
+// | *   This program is free software; you can redistribute it and/or|
+// | *   modify it under the terms of the GNU General Public License|
+// | *   as published by the Free Software Foundation, version 2.|
+// | *|
+// | *   This program is distributed in the hope that it will be useful,|
+// | *   but WITHOUT ANY WARRANTY; without even the implied warranty of|
+// | *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the|
+// | *   GNU General Public License for more details.|
+// | */|
+// source line 41 (1 lines)
+// |/* Lazy implementations until SBI is finalized */|
+// source line 100 (1 lines)
+// |/* !__SBI_H__ */|
+// END ARCHIVE COMMENTS lab5_new(2).zip
+// BEGIN ARCHIVE COMMENTS lab5(2).zip
+// source line 1 (12 lines)
+// |/*|
+// | * Copyright (C) 2015 Regents of the University of California|
+// | *|
+// | *   This program is free software; you can redistribute it and/or|
+// | *   modify it under the terms of the GNU General Public License|
+// | *   as published by the Free Software Foundation, version 2.|
+// | *|
+// | *   This program is distributed in the hope that it will be useful,|
+// | *   but WITHOUT ANY WARRANTY; without even the implied warranty of|
+// | *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the|
+// | *   GNU General Public License for more details.|
+// | */|
+// source line 41 (1 lines)
+// |/* Lazy implementations until SBI is finalized */|
+// source line 100 (1 lines)
+// |/* !__SBI_H__ */|
+// END ARCHIVE COMMENTS lab5(2).zip

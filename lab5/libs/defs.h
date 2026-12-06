@@ -72,3 +72,73 @@ typedef size_t ppn_t;
     ((type *)((char *)(ptr) - offsetof(type, member)))
 
 #endif /* !__LIBS_DEFS_H__ */
+
+// 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+// BEGIN ARCHIVE COMMENTS lab5_new(2).zip
+// source line 12 (1 lines)
+// |/* Represents true-or-false values */|
+// source line 15 (1 lines)
+// |/* Explicitly-sized versions of integer types */|
+// source line 32 (5 lines)
+// |/* *|
+// | * Pointers and addresses are 32 bits long.|
+// | * We use pointer types to represent addresses,|
+// | * uintptr_t to represent the numerical values of addresses.|
+// | * */|
+// source line 40 (1 lines)
+// |/* size_t is used for memory object sizes */|
+// source line 43 (1 lines)
+// |/* used for page numbers */|
+// source line 46 (4 lines)
+// |/* *|
+// | * Rounding operations (efficient when n is a power of 2)|
+// | * Round down to the nearest multiple of n|
+// | * */|
+// source line 55 (1 lines)
+// |/* Round up to the nearest multiple of n */|
+// source line 61 (1 lines)
+// |/* Return the offset of 'member' relative to the beginning of a struct type */|
+// source line 65 (6 lines)
+// |/* *|
+// | * to_struct - get the struct from a ptr|
+// | * @ptr:    a struct pointer of member|
+// | * @type:   the type of the struct this is embedded in|
+// | * @member: the name of the member within the struct|
+// | * */|
+// source line 74 (1 lines)
+// |/* !__LIBS_DEFS_H__ */|
+// END ARCHIVE COMMENTS lab5_new(2).zip
+// BEGIN ARCHIVE COMMENTS lab5(2).zip
+// source line 12 (1 lines)
+// |/* Represents true-or-false values */|
+// source line 15 (1 lines)
+// |/* Explicitly-sized versions of integer types */|
+// source line 32 (5 lines)
+// |/* *|
+// | * Pointers and addresses are 32 bits long.|
+// | * We use pointer types to represent addresses,|
+// | * uintptr_t to represent the numerical values of addresses.|
+// | * */|
+// source line 40 (1 lines)
+// |/* size_t is used for memory object sizes */|
+// source line 43 (1 lines)
+// |/* used for page numbers */|
+// source line 46 (4 lines)
+// |/* *|
+// | * Rounding operations (efficient when n is a power of 2)|
+// | * Round down to the nearest multiple of n|
+// | * */|
+// source line 55 (1 lines)
+// |/* Round up to the nearest multiple of n */|
+// source line 61 (1 lines)
+// |/* Return the offset of 'member' relative to the beginning of a struct type */|
+// source line 65 (6 lines)
+// |/* *|
+// | * to_struct - get the struct from a ptr|
+// | * @ptr:    a struct pointer of member|
+// | * @type:   the type of the struct this is embedded in|
+// | * @member: the name of the member within the struct|
+// | * */|
+// source line 74 (1 lines)
+// |/* !__LIBS_DEFS_H__ */|
+// END ARCHIVE COMMENTS lab5(2).zip

@@ -91,3 +91,211 @@
 #define PTE_USER (PTE_R | PTE_W | PTE_X | PTE_U | PTE_V)
 
 #endif /* !__KERN_MM_MMU_H__ */
+
+// 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+// BEGIN ARCHIVE COMMENTS lab5_new(2).zip
+// source line 8 (1 lines)
+// |// A linear address 'la' has a three-part structure as follows:|
+// source line 9 (1 lines)
+// |//|
+// source line 10 (1 lines)
+// |// +--------10------+-------10-------+---------12----------+|
+// source line 11 (1 lines)
+// |// | Page Directory |   Page Table   | Offset within Page  ||
+// source line 12 (1 lines)
+// |// |      Index     |     Index      |                     ||
+// source line 13 (1 lines)
+// |// +----------------+----------------+---------------------+|
+// source line 14 (1 lines)
+// |//  \--- PDX(la) --/ \--- PTX(la) --/ \---- PGOFF(la) ----/|
+// source line 15 (1 lines)
+// |//  \----------- PPN(la) -----------/|
+// source line 16 (1 lines)
+// |//|
+// source line 17 (1 lines)
+// |// The PDX, PTX, PGOFF, and PPN macros decompose linear addresses as shown.|
+// source line 18 (1 lines)
+// |// To construct a linear address la from PDX(la), PTX(la), and PGOFF(la),|
+// source line 19 (1 lines)
+// |// use PGADDR(PDX(la), PTX(la), PGOFF(la)).|
+// source line 21 (1 lines)
+// |// RISC-V uses 32-bit virtual address to access 34-bit physical address!|
+// source line 22 (1 lines)
+// |// Sv32 page table entry:|
+// source line 23 (1 lines)
+// |// +---------12----------+--------10-------+---2----+-------8-------+|
+// source line 24 (1 lines)
+// |// |       PPN[1]        |      PPN[0]     |Reserved|D|A|G|U|X|W|R|V||
+// source line 25 (1 lines)
+// |// +---------12----------+-----------------+--------+---------------+|
+// source line 27 (9 lines)
+// |/*|
+// | * RV32Sv32 page table entry:|
+// | * | 31 10 | 9             7 | 6 | 5 | 4  1 | 0|
+// | *    PFN    reserved for SW   D   R   TYPE   V|
+// | *|
+// | * RV64Sv39 / RV64Sv48 page table entry:|
+// | * | 63           48 | 47 10 | 9             7 | 6 | 5 | 4  1 | 0|
+// | *   reserved for HW    PFN    reserved for SW   D   R   TYPE   V|
+// | */|
+// source line 37 (1 lines)
+// |// page directory index|
+// source line 41 (1 lines)
+// |// page table index|
+// source line 44 (1 lines)
+// |// page number field of address|
+// source line 47 (1 lines)
+// |// offset in page|
+// source line 50 (1 lines)
+// |// construct linear address from indexes and offset|
+// source line 53 (1 lines)
+// |// address in page table or page directory entry|
+// source line 57 (1 lines)
+// |/* page directory and page table constants */|
+// source line 58 (1 lines)
+// |// page directory entries per page directory|
+// source line 59 (1 lines)
+// |// page table entries per page table|
+// source line 61 (1 lines)
+// |// bytes mapped by a page|
+// source line 62 (1 lines)
+// |// log2(PGSIZE)|
+// source line 63 (1 lines)
+// |// bytes mapped by a page directory entry|
+// source line 64 (1 lines)
+// |// log2(PTSIZE)|
+// source line 65 (1 lines)
+// |// bytes mapped by a page directory|
+// source line 67 (1 lines)
+// |// offset of PTX in a linear address|
+// source line 68 (1 lines)
+// |// offset of PDX in a linear address|
+// source line 70 (1 lines)
+// |// offset of PPN in a physical address|
+// source line 72 (1 lines)
+// |// page table entry (PTE) fields|
+// source line 73 (1 lines)
+// |// Valid|
+// source line 74 (1 lines)
+// |// Read|
+// source line 75 (1 lines)
+// |// Write|
+// source line 76 (1 lines)
+// |// Execute|
+// source line 77 (1 lines)
+// |// User|
+// source line 78 (1 lines)
+// |// Global|
+// source line 79 (1 lines)
+// |// Accessed|
+// source line 80 (1 lines)
+// |// Dirty|
+// source line 81 (1 lines)
+// |// Reserved for Software|
+// source line 92 (1 lines)
+// |/* !__KERN_MM_MMU_H__ */|
+// END ARCHIVE COMMENTS lab5_new(2).zip
+// BEGIN ARCHIVE COMMENTS lab5(2).zip
+// source line 8 (1 lines)
+// |// A linear address 'la' has a three-part structure as follows:|
+// source line 9 (1 lines)
+// |//|
+// source line 10 (1 lines)
+// |// +--------10------+-------10-------+---------12----------+|
+// source line 11 (1 lines)
+// |// | Page Directory |   Page Table   | Offset within Page  ||
+// source line 12 (1 lines)
+// |// |      Index     |     Index      |                     ||
+// source line 13 (1 lines)
+// |// +----------------+----------------+---------------------+|
+// source line 14 (1 lines)
+// |//  \--- PDX(la) --/ \--- PTX(la) --/ \---- PGOFF(la) ----/|
+// source line 15 (1 lines)
+// |//  \----------- PPN(la) -----------/|
+// source line 16 (1 lines)
+// |//|
+// source line 17 (1 lines)
+// |// The PDX, PTX, PGOFF, and PPN macros decompose linear addresses as shown.|
+// source line 18 (1 lines)
+// |// To construct a linear address la from PDX(la), PTX(la), and PGOFF(la),|
+// source line 19 (1 lines)
+// |// use PGADDR(PDX(la), PTX(la), PGOFF(la)).|
+// source line 21 (1 lines)
+// |// RISC-V uses 32-bit virtual address to access 34-bit physical address!|
+// source line 22 (1 lines)
+// |// Sv32 page table entry:|
+// source line 23 (1 lines)
+// |// +---------12----------+--------10-------+---2----+-------8-------+|
+// source line 24 (1 lines)
+// |// |       PPN[1]        |      PPN[0]     |Reserved|D|A|G|U|X|W|R|V||
+// source line 25 (1 lines)
+// |// +---------12----------+-----------------+--------+---------------+|
+// source line 27 (9 lines)
+// |/*|
+// | * RV32Sv32 page table entry:|
+// | * | 31 10 | 9             7 | 6 | 5 | 4  1 | 0|
+// | *    PFN    reserved for SW   D   R   TYPE   V|
+// | *|
+// | * RV64Sv39 / RV64Sv48 page table entry:|
+// | * | 63           48 | 47 10 | 9             7 | 6 | 5 | 4  1 | 0|
+// | *   reserved for HW    PFN    reserved for SW   D   R   TYPE   V|
+// | */|
+// source line 37 (1 lines)
+// |// page directory index|
+// source line 41 (1 lines)
+// |// page table index|
+// source line 44 (1 lines)
+// |// page number field of address|
+// source line 47 (1 lines)
+// |// offset in page|
+// source line 50 (1 lines)
+// |// construct linear address from indexes and offset|
+// source line 53 (1 lines)
+// |// address in page table or page directory entry|
+// source line 57 (1 lines)
+// |/* page directory and page table constants */|
+// source line 58 (1 lines)
+// |// page directory entries per page directory|
+// source line 59 (1 lines)
+// |// page table entries per page table|
+// source line 61 (1 lines)
+// |// bytes mapped by a page|
+// source line 62 (1 lines)
+// |// log2(PGSIZE)|
+// source line 63 (1 lines)
+// |// bytes mapped by a page directory entry|
+// source line 64 (1 lines)
+// |// log2(PTSIZE)|
+// source line 65 (1 lines)
+// |// bytes mapped by a page directory|
+// source line 67 (1 lines)
+// |// offset of PTX in a linear address|
+// source line 68 (1 lines)
+// |// offset of PDX in a linear address|
+// source line 70 (1 lines)
+// |// offset of PPN in a physical address|
+// source line 72 (1 lines)
+// |// page table entry (PTE) fields|
+// source line 73 (1 lines)
+// |// Valid|
+// source line 74 (1 lines)
+// |// Read|
+// source line 75 (1 lines)
+// |// Write|
+// source line 76 (1 lines)
+// |// Execute|
+// source line 77 (1 lines)
+// |// User|
+// source line 78 (1 lines)
+// |// Global|
+// source line 79 (1 lines)
+// |// Accessed|
+// source line 80 (1 lines)
+// |// Dirty|
+// source line 81 (1 lines)
+// |// Reserved for Software|
+// source line 82 (1 lines)
+// |// Originally writable page shared by fork|
+// source line 93 (1 lines)
+// |/* !__KERN_MM_MMU_H__ */|
+// END ARCHIVE COMMENTS lab5(2).zip

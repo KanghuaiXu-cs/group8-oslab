@@ -364,3 +364,401 @@ memcmp(const void *v1, const void *v2, size_t n) {
     }
     return 0;
 }
+
+// 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+// BEGIN ARCHIVE COMMENTS lab5_new(2).zip
+// source line 4 (7 lines)
+// |/* *|
+// | * strlen - calculate the length of the string @s, not including|
+// | * the terminating '\0' character.|
+// | * @s:      the input string|
+// | *|
+// | * The strlen() function returns the length of string @s.|
+// | * */|
+// source line 20 (13 lines)
+// |/* *|
+// | * strnlen - calculate the length of the string @s, not including|
+// | * the terminating '\0' char acter, but at most @len.|
+// | * @s:      the input string|
+// | * @len:    the max-length that function will scan|
+// | *|
+// | * Note that, this function looks only at the first @len characters|
+// | * at @s, and never beyond @s + @len.|
+// | *|
+// | * The return value is strlen(s), if that is less than @len, or|
+// | * @len if there is no '\0' character among the first @len characters|
+// | * pointed by @s.|
+// | * */|
+// source line 42 (12 lines)
+// |/* *|
+// | * strcpy - copies the string pointed by @src into the array pointed by @dst,|
+// | * including the terminating null character.|
+// | * @dst:    pointer to the destination array where the content is to be copied|
+// | * @src:    string to be copied|
+// | *|
+// | * The return value is @dst.|
+// | *|
+// | * To avoid overflows, the size of array pointed by @dst should be long enough to|
+// | * contain the same string as @src (including the terminating null character), and|
+// | * should not overlap in memory with @src.|
+// | * */|
+// source line 61 (1 lines)
+// |        /* nothing */|
+// source line 63 (1 lines)
+// |/* __HAVE_ARCH_STRCPY */|
+// source line 66 (10 lines)
+// |/* *|
+// | * strncpy - copies the first @len characters of @src to @dst. If the end of string @src|
+// | * if found before @len characters have been copied, @dst is padded with '\0' until a|
+// | * total of @len characters have been written to it.|
+// | * @dst:    pointer to the destination array where the content is to be copied|
+// | * @src:    string to be copied|
+// | * @len:    maximum number of characters to be copied from @src|
+// | *|
+// | * The return value is @dst|
+// | * */|
+// source line 88 (15 lines)
+// |/* *|
+// | * strcmp - compares the string @s1 and @s2|
+// | * @s1:     string to be compared|
+// | * @s2:     string to be compared|
+// | *|
+// | * This function starts comparing the first character of each string. If|
+// | * they are equal to each other, it continues with the following pairs until|
+// | * the characters differ or until a terminanting null-character is reached.|
+// | *|
+// | * Returns an integral value indicating the relationship between the strings:|
+// | * - A zero value indicates that both strings are equal;|
+// | * - A value greater than zero indicates that the first character that does|
+// | *   not match has a greater value in @s1 than in @s2;|
+// | * - And a value less than zero indicates the opposite.|
+// | * */|
+// source line 112 (1 lines)
+// |/* __HAVE_ARCH_STRCMP */|
+// source line 115 (11 lines)
+// |/* *|
+// | * strncmp - compares up to @n characters of the string @s1 to those of the string @s2|
+// | * @s1:     string to be compared|
+// | * @s2:     string to be compared|
+// | * @n:      maximum number of characters to compare|
+// | *|
+// | * This function starts comparing the first character of each string. If|
+// | * they are equal to each other, it continues with the following pairs until|
+// | * the characters differ, until a terminating null-character is reached, or|
+// | * until @n characters match in both strings, whichever happens first.|
+// | * */|
+// source line 134 (8 lines)
+// |/* *|
+// | * strchr - locates first occurrence of character in string|
+// | * @s:      the input string|
+// | * @c:      character to be located|
+// | *|
+// | * The strchr() function returns a pointer to the first occurrence of|
+// | * character in @s. If the value is not found, the function returns 'NULL'.|
+// | * */|
+// source line 153 (9 lines)
+// |/* *|
+// | * strfind - locates first occurrence of character in string|
+// | * @s:      the input string|
+// | * @c:      character to be located|
+// | *|
+// | * The strfind() function is like strchr() except that if @c is|
+// | * not found in @s, then it returns a pointer to the null byte at the|
+// | * end of @s, rather than 'NULL'.|
+// | * */|
+// source line 173 (30 lines)
+// |/* *|
+// | * strtol - converts string to long integer|
+// | * @s:      the input string that contains the representation of an integer number|
+// | * @endptr: reference to an object of type char *, whose value is set by the|
+// | *          function to the next character in @s after the numerical value. This|
+// | *          parameter can also be a null pointer, in which case it is not used.|
+// | * @base:   x|
+// | *|
+// | * The function first discards as many whitespace characters as necessary until|
+// | * the first non-whitespace character is found. Then, starting from this character,|
+// | * takes as many characters as possible that are valid following a syntax that|
+// | * depends on the base parameter, and interprets them as a numerical value. Finally,|
+// | * a pointer to the first character following the integer representation in @s|
+// | * is stored in the object pointed by @endptr.|
+// | *|
+// | * If the value of base is zero, the syntax expected is similar to that of|
+// | * integer constants, which is formed by a succession of:|
+// | * - An optional plus or minus sign;|
+// | * - An optional prefix indicating octal or hexadecimal base ("0" or "0x" respectively)|
+// | * - A sequence of decimal digits (if no base prefix was specified) or either octal|
+// | *   or hexadecimal digits if a specific prefix is present|
+// | *|
+// | * If the base value is between 2 and 36, the format expected for the integral number|
+// | * is a succession of the valid digits and/or letters needed to represent integers of|
+// | * the specified radix (starting from '0' and up to 'z'/'Z' for radix 36). The|
+// | * sequence may optionally be preceded by a plus or minus sign and, if base is 16,|
+// | * an optional "0x" or "0X" prefix.|
+// | *|
+// | * The strtol() function returns the converted integral number as a long int value.|
+// | * */|
+// source line 208 (1 lines)
+// |    // gobble initial whitespace|
+// source line 213 (1 lines)
+// |    // plus/minus sign|
+// source line 221 (1 lines)
+// |    // hex or octal base prefix|
+// source line 232 (1 lines)
+// |    // digits|
+// source line 252 (1 lines)
+// |        // we don't properly detect overflow!|
+// source line 261 (9 lines)
+// |/* *|
+// | * memset - sets the first @n bytes of the memory area pointed by @s|
+// | * to the specified value @c.|
+// | * @s:      pointer the the memory area to fill|
+// | * @c:      value to set|
+// | * @n:      number of bytes to be set to the value|
+// | *|
+// | * The memset() function returns @s.|
+// | * */|
+// source line 280 (1 lines)
+// |/* __HAVE_ARCH_MEMSET */|
+// source line 283 (9 lines)
+// |/* *|
+// | * memmove - copies the values of @n bytes from the location pointed by @src to|
+// | * the memory area pointed by @dst. @src and @dst are allowed to overlap.|
+// | * @dst     pointer to the destination array where the content is to be copied|
+// | * @src     pointer to the source of data to by copied|
+// | * @n:      number of bytes to copy|
+// | *|
+// | * The memmove() function returns @dst.|
+// | * */|
+// source line 310 (1 lines)
+// |/* __HAVE_ARCH_MEMMOVE */|
+// source line 313 (14 lines)
+// |/* *|
+// | * memcpy - copies the value of @n bytes from the location pointed by @src to|
+// | * the memory area pointed by @dst.|
+// | * @dst     pointer to the destination array where the content is to be copied|
+// | * @src     pointer to the source of data to by copied|
+// | * @n:      number of bytes to copy|
+// | *|
+// | * The memcpy() returns @dst.|
+// | *|
+// | * Note that, the function does not check any terminating null character in @src,|
+// | * it always copies exactly @n bytes. To avoid overflows, the size of arrays pointed|
+// | * by both @src and @dst, should be at least @n bytes, and should not overlap|
+// | * (for overlapping memory area, memmove is a safer approach).|
+// | * */|
+// source line 338 (1 lines)
+// |/* __HAVE_ARCH_MEMCPY */|
+// source line 341 (14 lines)
+// |/* *|
+// | * memcmp - compares two blocks of memory|
+// | * @v1:     pointer to block of memory|
+// | * @v2:     pointer to block of memory|
+// | * @n:      number of bytes to compare|
+// | *|
+// | * The memcmp() functions returns an integral value indicating the|
+// | * relationship between the content of the memory blocks:|
+// | * - A zero value indicates that the contents of both memory blocks are equal;|
+// | * - A value greater than zero indicates that the first byte that does not|
+// | *   match in both memory blocks has a greater value in @v1 than in @v2|
+// | *   as if evaluated as unsigned char values;|
+// | * - And a value less than zero indicates the opposite.|
+// | * */|
+// END ARCHIVE COMMENTS lab5_new(2).zip
+// BEGIN ARCHIVE COMMENTS lab5(2).zip
+// source line 4 (7 lines)
+// |/* *|
+// | * strlen - calculate the length of the string @s, not including|
+// | * the terminating '\0' character.|
+// | * @s:      the input string|
+// | *|
+// | * The strlen() function returns the length of string @s.|
+// | * */|
+// source line 20 (13 lines)
+// |/* *|
+// | * strnlen - calculate the length of the string @s, not including|
+// | * the terminating '\0' char acter, but at most @len.|
+// | * @s:      the input string|
+// | * @len:    the max-length that function will scan|
+// | *|
+// | * Note that, this function looks only at the first @len characters|
+// | * at @s, and never beyond @s + @len.|
+// | *|
+// | * The return value is strlen(s), if that is less than @len, or|
+// | * @len if there is no '\0' character among the first @len characters|
+// | * pointed by @s.|
+// | * */|
+// source line 42 (12 lines)
+// |/* *|
+// | * strcpy - copies the string pointed by @src into the array pointed by @dst,|
+// | * including the terminating null character.|
+// | * @dst:    pointer to the destination array where the content is to be copied|
+// | * @src:    string to be copied|
+// | *|
+// | * The return value is @dst.|
+// | *|
+// | * To avoid overflows, the size of array pointed by @dst should be long enough to|
+// | * contain the same string as @src (including the terminating null character), and|
+// | * should not overlap in memory with @src.|
+// | * */|
+// source line 61 (1 lines)
+// |        /* nothing */|
+// source line 63 (1 lines)
+// |/* __HAVE_ARCH_STRCPY */|
+// source line 66 (10 lines)
+// |/* *|
+// | * strncpy - copies the first @len characters of @src to @dst. If the end of string @src|
+// | * if found before @len characters have been copied, @dst is padded with '\0' until a|
+// | * total of @len characters have been written to it.|
+// | * @dst:    pointer to the destination array where the content is to be copied|
+// | * @src:    string to be copied|
+// | * @len:    maximum number of characters to be copied from @src|
+// | *|
+// | * The return value is @dst|
+// | * */|
+// source line 88 (15 lines)
+// |/* *|
+// | * strcmp - compares the string @s1 and @s2|
+// | * @s1:     string to be compared|
+// | * @s2:     string to be compared|
+// | *|
+// | * This function starts comparing the first character of each string. If|
+// | * they are equal to each other, it continues with the following pairs until|
+// | * the characters differ or until a terminanting null-character is reached.|
+// | *|
+// | * Returns an integral value indicating the relationship between the strings:|
+// | * - A zero value indicates that both strings are equal;|
+// | * - A value greater than zero indicates that the first character that does|
+// | *   not match has a greater value in @s1 than in @s2;|
+// | * - And a value less than zero indicates the opposite.|
+// | * */|
+// source line 112 (1 lines)
+// |/* __HAVE_ARCH_STRCMP */|
+// source line 115 (11 lines)
+// |/* *|
+// | * strncmp - compares up to @n characters of the string @s1 to those of the string @s2|
+// | * @s1:     string to be compared|
+// | * @s2:     string to be compared|
+// | * @n:      maximum number of characters to compare|
+// | *|
+// | * This function starts comparing the first character of each string. If|
+// | * they are equal to each other, it continues with the following pairs until|
+// | * the characters differ, until a terminating null-character is reached, or|
+// | * until @n characters match in both strings, whichever happens first.|
+// | * */|
+// source line 134 (8 lines)
+// |/* *|
+// | * strchr - locates first occurrence of character in string|
+// | * @s:      the input string|
+// | * @c:      character to be located|
+// | *|
+// | * The strchr() function returns a pointer to the first occurrence of|
+// | * character in @s. If the value is not found, the function returns 'NULL'.|
+// | * */|
+// source line 153 (9 lines)
+// |/* *|
+// | * strfind - locates first occurrence of character in string|
+// | * @s:      the input string|
+// | * @c:      character to be located|
+// | *|
+// | * The strfind() function is like strchr() except that if @c is|
+// | * not found in @s, then it returns a pointer to the null byte at the|
+// | * end of @s, rather than 'NULL'.|
+// | * */|
+// source line 173 (30 lines)
+// |/* *|
+// | * strtol - converts string to long integer|
+// | * @s:      the input string that contains the representation of an integer number|
+// | * @endptr: reference to an object of type char *, whose value is set by the|
+// | *          function to the next character in @s after the numerical value. This|
+// | *          parameter can also be a null pointer, in which case it is not used.|
+// | * @base:   x|
+// | *|
+// | * The function first discards as many whitespace characters as necessary until|
+// | * the first non-whitespace character is found. Then, starting from this character,|
+// | * takes as many characters as possible that are valid following a syntax that|
+// | * depends on the base parameter, and interprets them as a numerical value. Finally,|
+// | * a pointer to the first character following the integer representation in @s|
+// | * is stored in the object pointed by @endptr.|
+// | *|
+// | * If the value of base is zero, the syntax expected is similar to that of|
+// | * integer constants, which is formed by a succession of:|
+// | * - An optional plus or minus sign;|
+// | * - An optional prefix indicating octal or hexadecimal base ("0" or "0x" respectively)|
+// | * - A sequence of decimal digits (if no base prefix was specified) or either octal|
+// | *   or hexadecimal digits if a specific prefix is present|
+// | *|
+// | * If the base value is between 2 and 36, the format expected for the integral number|
+// | * is a succession of the valid digits and/or letters needed to represent integers of|
+// | * the specified radix (starting from '0' and up to 'z'/'Z' for radix 36). The|
+// | * sequence may optionally be preceded by a plus or minus sign and, if base is 16,|
+// | * an optional "0x" or "0X" prefix.|
+// | *|
+// | * The strtol() function returns the converted integral number as a long int value.|
+// | * */|
+// source line 208 (1 lines)
+// |    // gobble initial whitespace|
+// source line 213 (1 lines)
+// |    // plus/minus sign|
+// source line 221 (1 lines)
+// |    // hex or octal base prefix|
+// source line 232 (1 lines)
+// |    // digits|
+// source line 252 (1 lines)
+// |        // we don't properly detect overflow!|
+// source line 261 (9 lines)
+// |/* *|
+// | * memset - sets the first @n bytes of the memory area pointed by @s|
+// | * to the specified value @c.|
+// | * @s:      pointer the the memory area to fill|
+// | * @c:      value to set|
+// | * @n:      number of bytes to be set to the value|
+// | *|
+// | * The memset() function returns @s.|
+// | * */|
+// source line 280 (1 lines)
+// |/* __HAVE_ARCH_MEMSET */|
+// source line 283 (9 lines)
+// |/* *|
+// | * memmove - copies the values of @n bytes from the location pointed by @src to|
+// | * the memory area pointed by @dst. @src and @dst are allowed to overlap.|
+// | * @dst     pointer to the destination array where the content is to be copied|
+// | * @src     pointer to the source of data to by copied|
+// | * @n:      number of bytes to copy|
+// | *|
+// | * The memmove() function returns @dst.|
+// | * */|
+// source line 310 (1 lines)
+// |/* __HAVE_ARCH_MEMMOVE */|
+// source line 313 (14 lines)
+// |/* *|
+// | * memcpy - copies the value of @n bytes from the location pointed by @src to|
+// | * the memory area pointed by @dst.|
+// | * @dst     pointer to the destination array where the content is to be copied|
+// | * @src     pointer to the source of data to by copied|
+// | * @n:      number of bytes to copy|
+// | *|
+// | * The memcpy() returns @dst.|
+// | *|
+// | * Note that, the function does not check any terminating null character in @src,|
+// | * it always copies exactly @n bytes. To avoid overflows, the size of arrays pointed|
+// | * by both @src and @dst, should be at least @n bytes, and should not overlap|
+// | * (for overlapping memory area, memmove is a safer approach).|
+// | * */|
+// source line 338 (1 lines)
+// |/* __HAVE_ARCH_MEMCPY */|
+// source line 341 (14 lines)
+// |/* *|
+// | * memcmp - compares two blocks of memory|
+// | * @v1:     pointer to block of memory|
+// | * @v2:     pointer to block of memory|
+// | * @n:      number of bytes to compare|
+// | *|
+// | * The memcmp() functions returns an integral value indicating the|
+// | * relationship between the content of the memory blocks:|
+// | * - A zero value indicates that the contents of both memory blocks are equal;|
+// | * - A value greater than zero indicates that the first byte that does not|
+// | *   match in both memory blocks has a greater value in @v1 than in @v2|
+// | *   as if evaluated as unsigned char values;|
+// | * - And a value less than zero indicates the opposite.|
+// | * */|
+// END ARCHIVE COMMENTS lab5(2).zip

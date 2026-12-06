@@ -55,3 +55,141 @@ void print_regs(struct pushregs *gpr);
 bool trap_in_kernel(struct trapframe *tf);
 
 #endif /* !__KERN_TRAP_TRAP_H__ */
+
+// 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+// BEGIN ARCHIVE COMMENTS lab5_new(2).zip
+// source line 8 (1 lines)
+// |// Hard-wired zero|
+// source line 9 (1 lines)
+// |// Return address|
+// source line 10 (1 lines)
+// |// Stack pointer|
+// source line 11 (1 lines)
+// |// Global pointer|
+// source line 12 (1 lines)
+// |// Thread pointer|
+// source line 13 (1 lines)
+// |// Temporary|
+// source line 14 (1 lines)
+// |// Temporary|
+// source line 15 (1 lines)
+// |// Temporary|
+// source line 16 (1 lines)
+// |// Saved register/frame pointer|
+// source line 17 (1 lines)
+// |// Saved register|
+// source line 18 (1 lines)
+// |// Function argument/return value|
+// source line 19 (1 lines)
+// |// Function argument/return value|
+// source line 20 (1 lines)
+// |// Function argument|
+// source line 21 (1 lines)
+// |// Function argument|
+// source line 22 (1 lines)
+// |// Function argument|
+// source line 23 (1 lines)
+// |// Function argument|
+// source line 24 (1 lines)
+// |// Function argument|
+// source line 25 (1 lines)
+// |// Function argument|
+// source line 26 (1 lines)
+// |// Saved register|
+// source line 27 (1 lines)
+// |// Saved register|
+// source line 28 (1 lines)
+// |// Saved register|
+// source line 29 (1 lines)
+// |// Saved register|
+// source line 30 (1 lines)
+// |// Saved register|
+// source line 31 (1 lines)
+// |// Saved register|
+// source line 32 (1 lines)
+// |// Saved register|
+// source line 33 (1 lines)
+// |// Saved register|
+// source line 34 (1 lines)
+// |// Saved register|
+// source line 35 (1 lines)
+// |// Saved register|
+// source line 36 (1 lines)
+// |// Temporary|
+// source line 37 (1 lines)
+// |// Temporary|
+// source line 38 (1 lines)
+// |// Temporary|
+// source line 39 (1 lines)
+// |// Temporary|
+// source line 57 (1 lines)
+// |/* !__KERN_TRAP_TRAP_H__ */|
+// END ARCHIVE COMMENTS lab5_new(2).zip
+// BEGIN ARCHIVE COMMENTS lab5(2).zip
+// source line 8 (1 lines)
+// |// Hard-wired zero|
+// source line 9 (1 lines)
+// |// Return address|
+// source line 10 (1 lines)
+// |// Stack pointer|
+// source line 11 (1 lines)
+// |// Global pointer|
+// source line 12 (1 lines)
+// |// Thread pointer|
+// source line 13 (1 lines)
+// |// Temporary|
+// source line 14 (1 lines)
+// |// Temporary|
+// source line 15 (1 lines)
+// |// Temporary|
+// source line 16 (1 lines)
+// |// Saved register/frame pointer|
+// source line 17 (1 lines)
+// |// Saved register|
+// source line 18 (1 lines)
+// |// Function argument/return value|
+// source line 19 (1 lines)
+// |// Function argument/return value|
+// source line 20 (1 lines)
+// |// Function argument|
+// source line 21 (1 lines)
+// |// Function argument|
+// source line 22 (1 lines)
+// |// Function argument|
+// source line 23 (1 lines)
+// |// Function argument|
+// source line 24 (1 lines)
+// |// Function argument|
+// source line 25 (1 lines)
+// |// Function argument|
+// source line 26 (1 lines)
+// |// Saved register|
+// source line 27 (1 lines)
+// |// Saved register|
+// source line 28 (1 lines)
+// |// Saved register|
+// source line 29 (1 lines)
+// |// Saved register|
+// source line 30 (1 lines)
+// |// Saved register|
+// source line 31 (1 lines)
+// |// Saved register|
+// source line 32 (1 lines)
+// |// Saved register|
+// source line 33 (1 lines)
+// |// Saved register|
+// source line 34 (1 lines)
+// |// Saved register|
+// source line 35 (1 lines)
+// |// Saved register|
+// source line 36 (1 lines)
+// |// Temporary|
+// source line 37 (1 lines)
+// |// Temporary|
+// source line 38 (1 lines)
+// |// Temporary|
+// source line 39 (1 lines)
+// |// Temporary|
+// source line 57 (1 lines)
+// |/* !__KERN_TRAP_TRAP_H__ */|
+// END ARCHIVE COMMENTS lab5(2).zip

@@ -50,3 +50,49 @@ lab1_print_cur_status(void)
     static int round = 0;
     round++;
 }
+
+// 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+// BEGIN ARCHIVE COMMENTS lab5_new(2).zip
+// source line 24 (1 lines)
+// |// init the console|
+// source line 31 (1 lines)
+// |    // grade_backtrace();|
+// source line 33 (1 lines)
+// |// init physical memory management|
+// source line 35 (1 lines)
+// |// init interrupt controller|
+// source line 36 (1 lines)
+// |// init interrupt descriptor table|
+// source line 38 (1 lines)
+// |// init virtual memory management|
+// source line 39 (1 lines)
+// |// init process table|
+// source line 41 (1 lines)
+// |// init clock interrupt|
+// source line 42 (1 lines)
+// |// enable irq interrupt|
+// source line 44 (1 lines)
+// |// run idle process|
+// END ARCHIVE COMMENTS lab5_new(2).zip
+// BEGIN ARCHIVE COMMENTS lab5(2).zip
+// source line 24 (1 lines)
+// |// init the console|
+// source line 31 (1 lines)
+// |    // grade_backtrace();|
+// source line 33 (1 lines)
+// |// init physical memory management|
+// source line 35 (1 lines)
+// |// init interrupt controller|
+// source line 36 (1 lines)
+// |// init interrupt descriptor table|
+// source line 38 (1 lines)
+// |// init virtual memory management|
+// source line 39 (1 lines)
+// |// init process table|
+// source line 41 (1 lines)
+// |// init clock interrupt|
+// source line 42 (1 lines)
+// |// enable irq interrupt|
+// source line 44 (1 lines)
+// |// run idle process|
+// END ARCHIVE COMMENTS lab5(2).zip

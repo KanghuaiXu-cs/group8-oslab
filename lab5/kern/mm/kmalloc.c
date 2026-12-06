@@ -345,3 +345,111 @@ unsigned int ksize(const void *block)
 
 	return ((slob_t *)block - 1)->units * SLOB_UNIT;
 }
+
+// 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+// BEGIN ARCHIVE COMMENTS lab5_new(2).zip
+// source line 10 (30 lines)
+// |/*|
+// | * SLOB Allocator: Simple List Of Blocks|
+// | *|
+// | * Matt Mackall <mpm@selenic.com> 12/30/03|
+// | *|
+// | * How SLOB works:|
+// | *|
+// | * The core of SLOB is a traditional K&R style heap allocator, with|
+// | * support for returning aligned objects. The granularity of this|
+// | * allocator is 8 bytes on x86, though it's perhaps possible to reduce|
+// | * this to 4 if it's deemed worth the effort. The slob heap is a|
+// | * singly-linked list of pages from __get_free_page, grown on demand|
+// | * and allocation from the heap is currently first-fit.|
+// | *|
+// | * Above this is an implementation of kmalloc/kfree. Blocks returned|
+// | * from kmalloc are 8-byte aligned and prepended with a 8-byte header.|
+// | * If kmalloc is asked for objects of PAGE_SIZE or larger, it calls|
+// | * __get_free_pages directly so that it can return page-aligned blocks|
+// | * and keeps a linked list of such pages and their orders. These|
+// | * objects are detected in kfree() by their page alignment.|
+// | *|
+// | * SLAB is emulated on top of SLOB by simply calling constructors and|
+// | * destructors for every SLAB allocation. Objects are returned with|
+// | * the 8-byte alignment unless the SLAB_MUST_HWCACHE_ALIGN flag is|
+// | * set, in which case the low-level allocator will fragment blocks to|
+// | * create the proper alignment. Again, objects of page-size or greater|
+// | * are allocated by calling __get_free_pages. As SLAB objects know|
+// | * their size, no separate size bookkeeping is necessary and there is|
+// | * essentially no allocation space overhead.|
+// | */|
+// source line 41 (1 lines)
+// |// some helper|
+// source line 115 (1 lines)
+// |/* room enough? */|
+// source line 117 (1 lines)
+// |/* need to fragment head to align? */|
+// source line 126 (1 lines)
+// |/* exact fit? */|
+// source line 127 (1 lines)
+// |/* unlink */|
+// source line 129 (1 lines)
+// |/* fragment */|
+// source line 144 (1 lines)
+// |/* trying to shrink arena? */|
+// source line 169 (1 lines)
+// |	/* Find reinsertion point */|
+// source line 276 (1 lines)
+// |		/* might be on the big block list */|
+// END ARCHIVE COMMENTS lab5_new(2).zip
+// BEGIN ARCHIVE COMMENTS lab5(2).zip
+// source line 10 (30 lines)
+// |/*|
+// | * SLOB Allocator: Simple List Of Blocks|
+// | *|
+// | * Matt Mackall <mpm@selenic.com> 12/30/03|
+// | *|
+// | * How SLOB works:|
+// | *|
+// | * The core of SLOB is a traditional K&R style heap allocator, with|
+// | * support for returning aligned objects. The granularity of this|
+// | * allocator is 8 bytes on x86, though it's perhaps possible to reduce|
+// | * this to 4 if it's deemed worth the effort. The slob heap is a|
+// | * singly-linked list of pages from __get_free_page, grown on demand|
+// | * and allocation from the heap is currently first-fit.|
+// | *|
+// | * Above this is an implementation of kmalloc/kfree. Blocks returned|
+// | * from kmalloc are 8-byte aligned and prepended with a 8-byte header.|
+// | * If kmalloc is asked for objects of PAGE_SIZE or larger, it calls|
+// | * __get_free_pages directly so that it can return page-aligned blocks|
+// | * and keeps a linked list of such pages and their orders. These|
+// | * objects are detected in kfree() by their page alignment.|
+// | *|
+// | * SLAB is emulated on top of SLOB by simply calling constructors and|
+// | * destructors for every SLAB allocation. Objects are returned with|
+// | * the 8-byte alignment unless the SLAB_MUST_HWCACHE_ALIGN flag is|
+// | * set, in which case the low-level allocator will fragment blocks to|
+// | * create the proper alignment. Again, objects of page-size or greater|
+// | * are allocated by calling __get_free_pages. As SLAB objects know|
+// | * their size, no separate size bookkeeping is necessary and there is|
+// | * essentially no allocation space overhead.|
+// | */|
+// source line 41 (1 lines)
+// |// some helper|
+// source line 116 (1 lines)
+// |/* room enough? */|
+// source line 118 (1 lines)
+// |/* need to fragment head to align? */|
+// source line 127 (1 lines)
+// |/* exact fit? */|
+// source line 128 (1 lines)
+// |/* unlink */|
+// source line 130 (1 lines)
+// |/* fragment */|
+// source line 146 (1 lines)
+// |/* trying to shrink arena? */|
+// source line 171 (1 lines)
+// |	/* Find reinsertion point */|
+// source line 203 (1 lines)
+// |	// Whole free SLOB pages go back to PMM. A newly acquired page must|
+// source line 204 (1 lines)
+// |	// first join the arena so that the pending allocation can use it.|
+// source line 306 (1 lines)
+// |		/* might be on the big block list */|
+// END ARCHIVE COMMENTS lab5(2).zip

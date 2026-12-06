@@ -122,3 +122,13 @@ void syscall(void)
     // int 转为寄存器宽度时保留符号。异常返回汇编会从这里恢复用户态的 a0。
     tf->gpr.a0 = (intptr_t)result;
 }
+
+// 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+// BEGIN ARCHIVE COMMENTS lab5_new(2).zip
+// source line 24 (1 lines)
+// |//lab5 function1 YOUR CODE|
+// END ARCHIVE COMMENTS lab5_new(2).zip
+// BEGIN ARCHIVE COMMENTS lab5(2).zip
+// source line 8 (1 lines)
+// |// lab5 function1 2510789|
+// END ARCHIVE COMMENTS lab5(2).zip

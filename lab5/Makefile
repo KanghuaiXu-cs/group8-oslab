@@ -298,3 +298,97 @@ tags:
 	$(V)find . -type f -name "*.[chS]" >cscope.files
 	$(V)cscope -bq
 	$(V)ctags -L cscope.files
+
+# 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+# BEGIN ARCHIVE COMMENTS lab5_new(2).zip
+# source line 8 (1 lines)
+# |# try to infer the correct GCCPREFX|
+# source line 13 (1 lines)
+# |# try to infer the correct QEMU|
+# source line 22 (1 lines)
+# |# eliminate default suffix rules|
+# source line 25 (1 lines)
+# |# delete target files if there is an error (or make is interrupted)|
+# source line 28 (1 lines)
+# |# define compiler and flags|
+# source line 72 (1 lines)
+# |# for cc|
+# source line 76 (1 lines)
+# |# for hostcc|
+# source line 88 (1 lines)
+# |# for match pattern|
+# source line 91 (1 lines)
+# |# >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>|
+# source line 92 (1 lines)
+# |# include kernel/user|
+# source line 102 (1 lines)
+# |# -------------------------------------------------------------------|
+# source line 103 (1 lines)
+# |# user programs|
+# source line 133 (1 lines)
+# |# -------------------------------------------------------------------|
+# source line 134 (1 lines)
+# |# kernel|
+# source line 165 (1 lines)
+# |# create kernel target|
+# source line 178 (1 lines)
+# |# -------------------------------------------------------------------|
+# source line 180 (1 lines)
+# |# create ucore.img|
+# source line 183 (1 lines)
+# |# $(UCOREIMG): $(kernel)|
+# source line 184 (1 lines)
+# |#	cd ../../riscv-pk && rm -rf build && mkdir build && cd build && ../configure --prefix=$(RISCV) --host=riscv64-unknown-elf --with-payload=../../labcodes/$(PROJ)/$(kernel)  --disable-fp-emulation && make && cp bbl ../../labcodes/$(PROJ)/$(UCOREIMG)|
+# source line 191 (1 lines)
+# |# >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>|
+# source line 208 (1 lines)
+# |# files for grade script|
+# source line 218 (1 lines)
+# |#	$(V)$(QEMU) -kernel $(UCOREIMG) -nographic|
+# END ARCHIVE COMMENTS lab5_new(2).zip
+# BEGIN ARCHIVE COMMENTS lab5(2).zip
+# source line 8 (1 lines)
+# |# try to infer the correct GCCPREFX|
+# source line 13 (1 lines)
+# |# try to infer the correct QEMU|
+# source line 22 (1 lines)
+# |# eliminate default suffix rules|
+# source line 25 (1 lines)
+# |# delete target files if there is an error (or make is interrupted)|
+# source line 28 (1 lines)
+# |# define compiler and flags|
+# source line 72 (1 lines)
+# |# for cc|
+# source line 76 (1 lines)
+# |# for hostcc|
+# source line 88 (1 lines)
+# |# for match pattern|
+# source line 91 (1 lines)
+# |# >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>|
+# source line 92 (1 lines)
+# |# include kernel/user|
+# source line 102 (1 lines)
+# |# -------------------------------------------------------------------|
+# source line 103 (1 lines)
+# |# user programs|
+# source line 133 (1 lines)
+# |# -------------------------------------------------------------------|
+# source line 134 (1 lines)
+# |# kernel|
+# source line 165 (1 lines)
+# |# create kernel target|
+# source line 178 (1 lines)
+# |# -------------------------------------------------------------------|
+# source line 180 (1 lines)
+# |# create ucore.img|
+# source line 183 (1 lines)
+# |# $(UCOREIMG): $(kernel)|
+# source line 184 (1 lines)
+# |#	cd ../../riscv-pk && rm -rf build && mkdir build && cd build && ../configure --prefix=$(RISCV) --host=riscv64-unknown-elf --with-payload=../../labcodes/$(PROJ)/$(kernel)  --disable-fp-emulation && make && cp bbl ../../labcodes/$(PROJ)/$(UCOREIMG)|
+# source line 191 (1 lines)
+# |# >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>|
+# source line 208 (1 lines)
+# |# files for grade script|
+# source line 218 (1 lines)
+# |#	$(V)$(QEMU) -kernel $(UCOREIMG) -nographic|
+# END ARCHIVE COMMENTS lab5(2).zip

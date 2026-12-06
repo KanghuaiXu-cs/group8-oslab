@@ -24,3 +24,17 @@ void __noreturn __panic(const char *file, int line, const char *fmt, ...);
     switch (x) { case 0: case (x): ; }
 
 #endif /* !__KERN_DEBUG_ASSERT_H__ */
+
+// 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+// BEGIN ARCHIVE COMMENTS lab5_new(2).zip
+// source line 22 (1 lines)
+// |// static_assert(x) will generate a compile-time error if 'x' is false.|
+// source line 26 (1 lines)
+// |/* !__KERN_DEBUG_ASSERT_H__ */|
+// END ARCHIVE COMMENTS lab5_new(2).zip
+// BEGIN ARCHIVE COMMENTS lab5(2).zip
+// source line 22 (1 lines)
+// |// static_assert(x) will generate a compile-time error if 'x' is false.|
+// source line 26 (1 lines)
+// |/* !__KERN_DEBUG_ASSERT_H__ */|
+// END ARCHIVE COMMENTS lab5(2).zip

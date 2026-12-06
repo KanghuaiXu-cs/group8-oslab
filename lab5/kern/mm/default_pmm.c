@@ -129,3 +129,25 @@ default_check(void)
     assert(count == 0);
     assert(total == 0);
 }
+
+// 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+// BEGIN ARCHIVE COMMENTS lab5_new(2).zip
+// source line 6 (1 lines)
+// |// lab2 的检查函数仍引用 free_list/nr_free；实际分配器是 best_fit_pmm.c。|
+// source line 11 (1 lines)
+// |//lab2 请补充你在lab2中的代码|
+// source line 65 (1 lines)
+// |// below code is used to check the first fit allocation algorithm (your EXERCISE 1)|
+// source line 66 (1 lines)
+// |// NOTICE: You SHOULD NOT CHANGE basic_check, default_check functions!|
+// END ARCHIVE COMMENTS lab5_new(2).zip
+// BEGIN ARCHIVE COMMENTS lab5(2).zip
+// source line 6 (1 lines)
+// |// lab2 的检查函数仍引用 free_list/nr_free；实际分配器是 best_fit_pmm.c。|
+// source line 11 (1 lines)
+// |// lab2 默认分配器检查接口|
+// source line 65 (1 lines)
+// |// below code is used to check the first fit allocation algorithm (your EXERCISE 1)|
+// source line 66 (1 lines)
+// |// NOTICE: You SHOULD NOT CHANGE basic_check, default_check functions!|
+// END ARCHIVE COMMENTS lab5(2).zip

@@ -180,3 +180,87 @@ static inline pte_t ptd_create(uintptr_t ppn)
 extern char bootstack[], bootstacktop[];
 
 #endif /* !__KERN_MM_PMM_H__ */
+
+// 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+// BEGIN ARCHIVE COMMENTS lab5_new(2).zip
+// source line 10 (1 lines)
+// |// pmm_manager is a physical memory management class. A special pmm manager - XXX_pmm_manager|
+// source line 11 (1 lines)
+// |// only needs to implement the methods in pmm_manager class, then XXX_pmm_manager can be used|
+// source line 12 (1 lines)
+// |// by ucore to manage the total physical memory space.|
+// source line 15 (1 lines)
+// |// XXX_pmm_manager's name|
+// source line 16 (1 lines)
+// |// initialize internal description&management data structure|
+// source line 17 (1 lines)
+// |                                                      // (free block list, number of free block) of XXX_pmm_manager|
+// source line 18 (1 lines)
+// |// setup description&management data structcure according to|
+// source line 19 (1 lines)
+// |                                                      // the initial free physical memory space|
+// source line 20 (1 lines)
+// |// allocate >=n pages, depend on the allocation algorithm|
+// source line 21 (1 lines)
+// |// free >=n pages with "base" addr of Page descriptor structures(memlayout.h)|
+// source line 22 (1 lines)
+// |// return the number of free pages|
+// source line 23 (1 lines)
+// |// check the correctness of XXX_pmm_manager|
+// source line 54 (5 lines)
+// |/* *|
+// | * PADDR - takes a kernel virtual address (an address that points above KERNBASE),|
+// | * where the machine's maximum 256MB of physical memory is mapped and returns the|
+// | * corresponding physical address.  It panics if you pass it a non-kernel virtual address.|
+// | * */|
+// source line 69 (4 lines)
+// |/* *|
+// | * KADDR - takes a physical address and returns the corresponding kernel virtual|
+// | * address. It panics if you pass an invalid physical address.|
+// | * */|
+// source line 169 (1 lines)
+// |// construct PTE from a page and permission bits|
+// source line 182 (1 lines)
+// |/* !__KERN_MM_PMM_H__ */|
+// END ARCHIVE COMMENTS lab5_new(2).zip
+// BEGIN ARCHIVE COMMENTS lab5(2).zip
+// source line 10 (1 lines)
+// |// pmm_manager is a physical memory management class. A special pmm manager - XXX_pmm_manager|
+// source line 11 (1 lines)
+// |// only needs to implement the methods in pmm_manager class, then XXX_pmm_manager can be used|
+// source line 12 (1 lines)
+// |// by ucore to manage the total physical memory space.|
+// source line 15 (1 lines)
+// |// XXX_pmm_manager's name|
+// source line 16 (1 lines)
+// |// initialize internal description&management data structure|
+// source line 17 (1 lines)
+// |                                                      // (free block list, number of free block) of XXX_pmm_manager|
+// source line 18 (1 lines)
+// |// setup description&management data structcure according to|
+// source line 19 (1 lines)
+// |                                                      // the initial free physical memory space|
+// source line 20 (1 lines)
+// |// allocate >=n pages, depend on the allocation algorithm|
+// source line 21 (1 lines)
+// |// free >=n pages with "base" addr of Page descriptor structures(memlayout.h)|
+// source line 22 (1 lines)
+// |// return the number of free pages|
+// source line 23 (1 lines)
+// |// check the correctness of XXX_pmm_manager|
+// source line 54 (5 lines)
+// |/* *|
+// | * PADDR - takes a kernel virtual address (an address that points above KERNBASE),|
+// | * where the machine's maximum 256MB of physical memory is mapped and returns the|
+// | * corresponding physical address.  It panics if you pass it a non-kernel virtual address.|
+// | * */|
+// source line 69 (4 lines)
+// |/* *|
+// | * KADDR - takes a physical address and returns the corresponding kernel virtual|
+// | * address. It panics if you pass an invalid physical address.|
+// | * */|
+// source line 169 (1 lines)
+// |// construct PTE from a page and permission bits|
+// source line 182 (1 lines)
+// |/* !__KERN_MM_PMM_H__ */|
+// END ARCHIVE COMMENTS lab5(2).zip

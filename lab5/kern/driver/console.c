@@ -36,3 +36,35 @@ int cons_getc(void) {
     local_intr_restore(intr_flag);
     return c;
 }
+
+// 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+// BEGIN ARCHIVE COMMENTS lab5_new(2).zip
+// source line 6 (1 lines)
+// |/* kbd_intr - try to feed input characters from keyboard */|
+// source line 9 (1 lines)
+// |/* serial_intr - try to feed input characters from serial port */|
+// source line 12 (1 lines)
+// |/* cons_init - initializes the console devices */|
+// source line 15 (1 lines)
+// |/* cons_putc - print a single character @c to console devices */|
+// source line 25 (4 lines)
+// |/* *|
+// | * cons_getc - return the next input character from console,|
+// | * or 0 if none waiting.|
+// | * */|
+// END ARCHIVE COMMENTS lab5_new(2).zip
+// BEGIN ARCHIVE COMMENTS lab5(2).zip
+// source line 6 (1 lines)
+// |/* kbd_intr - try to feed input characters from keyboard */|
+// source line 9 (1 lines)
+// |/* serial_intr - try to feed input characters from serial port */|
+// source line 12 (1 lines)
+// |/* cons_init - initializes the console devices */|
+// source line 15 (1 lines)
+// |/* cons_putc - print a single character @c to console devices */|
+// source line 25 (4 lines)
+// |/* *|
+// | * cons_getc - return the next input character from console,|
+// | * or 0 if none waiting.|
+// | * */|
+// END ARCHIVE COMMENTS lab5(2).zip

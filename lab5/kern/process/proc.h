@@ -86,3 +86,109 @@ int do_execve(const char *name, size_t len, unsigned char *binary, size_t size);
 int do_wait(int pid, int *code_store);
 int do_kill(int pid);
 #endif /* !__KERN_PROCESS_PROC_H__ */
+
+// 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+// BEGIN ARCHIVE COMMENTS lab5_new(2).zip
+// source line 9 (1 lines)
+// |// process's state in his life cycle|
+// source line 12 (1 lines)
+// |// uninitialized|
+// source line 13 (1 lines)
+// |// sleeping|
+// source line 14 (1 lines)
+// |// runnable(maybe running)|
+// source line 15 (1 lines)
+// |// almost dead, and wait parent proc to reclaim his resource|
+// source line 44 (1 lines)
+// |// Process state|
+// source line 45 (1 lines)
+// |// Process ID|
+// source line 46 (1 lines)
+// |// the running times of Proces|
+// source line 47 (1 lines)
+// |// Process kernel stack|
+// source line 48 (1 lines)
+// |// bool value: need to be rescheduled to release CPU?|
+// source line 49 (1 lines)
+// |// the parent process|
+// source line 50 (1 lines)
+// |// Process's memory management field|
+// source line 51 (1 lines)
+// |// Switch here to run process|
+// source line 52 (1 lines)
+// |// Trap frame for current interrupt|
+// source line 53 (1 lines)
+// |// the base addr of Page Directroy Table(PDT)|
+// source line 54 (1 lines)
+// |// Process flag|
+// source line 55 (1 lines)
+// |// Process name|
+// source line 56 (1 lines)
+// |// Process link list|
+// source line 57 (1 lines)
+// |// Process hash list|
+// source line 58 (1 lines)
+// |// exit code (be sent to parent proc)|
+// source line 59 (1 lines)
+// |// waiting state|
+// source line 60 (1 lines)
+// |// relations between processes|
+// source line 63 (1 lines)
+// |// getting shutdown|
+// source line 66 (1 lines)
+// |// the wait state could be interrupted|
+// source line 88 (1 lines)
+// |/* !__KERN_PROCESS_PROC_H__ */|
+// END ARCHIVE COMMENTS lab5_new(2).zip
+// BEGIN ARCHIVE COMMENTS lab5(2).zip
+// source line 9 (1 lines)
+// |// process's state in his life cycle|
+// source line 12 (1 lines)
+// |// uninitialized|
+// source line 13 (1 lines)
+// |// sleeping|
+// source line 14 (1 lines)
+// |// runnable(maybe running)|
+// source line 15 (1 lines)
+// |// almost dead, and wait parent proc to reclaim his resource|
+// source line 44 (1 lines)
+// |// Process state|
+// source line 45 (1 lines)
+// |// Process ID|
+// source line 46 (1 lines)
+// |// the running times of Proces|
+// source line 47 (1 lines)
+// |// Process kernel stack|
+// source line 48 (1 lines)
+// |// bool value: need to be rescheduled to release CPU?|
+// source line 49 (1 lines)
+// |// the parent process|
+// source line 50 (1 lines)
+// |// Process's memory management field|
+// source line 51 (1 lines)
+// |// Switch here to run process|
+// source line 52 (1 lines)
+// |// Trap frame for current interrupt|
+// source line 53 (1 lines)
+// |// the base addr of Page Directroy Table(PDT)|
+// source line 54 (1 lines)
+// |// Process flag|
+// source line 55 (1 lines)
+// |// Process name|
+// source line 56 (1 lines)
+// |// Process link list|
+// source line 57 (1 lines)
+// |// Process hash list|
+// source line 58 (1 lines)
+// |// exit code (be sent to parent proc)|
+// source line 59 (1 lines)
+// |// waiting state|
+// source line 60 (1 lines)
+// |// relations between processes|
+// source line 63 (1 lines)
+// |// getting shutdown|
+// source line 66 (1 lines)
+// |// the wait state could be interrupted|
+// source line 88 (1 lines)
+// |/* !__KERN_PROCESS_PROC_H__ */|
+// END ARCHIVE COMMENTS lab5(2).zip

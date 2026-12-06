@@ -51,3 +51,31 @@ bool is_kernel_panic(void)
 {
     return is_panic;
 }
+
+// 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+// BEGIN ARCHIVE COMMENTS lab5_new(2).zip
+// source line 9 (4 lines)
+// |/* *|
+// | * __panic - __panic is called on unresolvable fatal errors. it prints|
+// | * "panic: 'message'", and then enters the kernel monitor.|
+// | * */|
+// source line 21 (1 lines)
+// |    // print the 'message'|
+// source line 30 (1 lines)
+// |    // No debug monitor here|
+// source line 39 (1 lines)
+// |/* __warn - like panic, but don't */|
+// END ARCHIVE COMMENTS lab5_new(2).zip
+// BEGIN ARCHIVE COMMENTS lab5(2).zip
+// source line 9 (4 lines)
+// |/* *|
+// | * __panic - __panic is called on unresolvable fatal errors. it prints|
+// | * "panic: 'message'", and then enters the kernel monitor.|
+// | * */|
+// source line 21 (1 lines)
+// |    // print the 'message'|
+// source line 30 (1 lines)
+// |    // No debug monitor here|
+// source line 39 (1 lines)
+// |/* __warn - like panic, but don't */|
+// END ARCHIVE COMMENTS lab5(2).zip

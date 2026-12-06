@@ -67,3 +67,9 @@ sys_exec(const char *name, size_t len, const void *binary, size_t size)
 {
     return syscall(SYS_exec, (uintptr_t)name, len, (uintptr_t)binary, size, 0);
 }
+
+// 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+// BEGIN ARCHIVE COMMENTS lab5(2).zip
+// source line 5 (1 lines)
+// |// lab5 function1 2510789. RV64 syscall arguments and return value are XLEN-wide.|
+// END ARCHIVE COMMENTS lab5(2).zip

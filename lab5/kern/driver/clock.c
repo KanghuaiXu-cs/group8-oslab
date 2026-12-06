@@ -44,3 +44,31 @@ void clock_init(void) {
 }
 
 void clock_set_next_event(void) { sbi_set_timer(get_cycles() + timebase); }
+
+// 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+// BEGIN ARCHIVE COMMENTS lab5_new(2).zip
+// source line 29 (4 lines)
+// |/* *|
+// | * clock_init - initialize 8253 clock to interrupt 100 times per second,|
+// | * and then enable IRQ_TIMER.|
+// | * */|
+// source line 34 (1 lines)
+// |    // divided by 500 when using Spike(2MHz)|
+// source line 35 (1 lines)
+// |    // divided by 100 when using QEMU(10MHz)|
+// source line 40 (1 lines)
+// |    // initialize time counter 'ticks' to zero|
+// END ARCHIVE COMMENTS lab5_new(2).zip
+// BEGIN ARCHIVE COMMENTS lab5(2).zip
+// source line 29 (4 lines)
+// |/* *|
+// | * clock_init - initialize 8253 clock to interrupt 100 times per second,|
+// | * and then enable IRQ_TIMER.|
+// | * */|
+// source line 34 (1 lines)
+// |    // divided by 500 when using Spike(2MHz)|
+// source line 35 (1 lines)
+// |    // divided by 100 when using QEMU(10MHz)|
+// source line 40 (1 lines)
+// |    // initialize time counter 'ticks' to zero|
+// END ARCHIVE COMMENTS lab5(2).zip

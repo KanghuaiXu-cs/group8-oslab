@@ -81,3 +81,237 @@
 #define KBR_ECHO            0xEE    // echo response
 
 #endif /* !__KERN_DRIVER_KBDREG_H__ */
+
+// 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+// BEGIN ARCHIVE COMMENTS lab5_new(2).zip
+// source line 4 (1 lines)
+// |// Special keycodes|
+// source line 17 (1 lines)
+// |/* This is i8042reg.h + kbdreg.h from NetBSD. */|
+// source line 19 (1 lines)
+// |// kbd controller status port(I)|
+// source line 20 (1 lines)
+// |// kbd data in buffer|
+// source line 21 (1 lines)
+// |// kbd input buffer low|
+// source line 22 (1 lines)
+// |// kbd input buffer low|
+// source line 23 (1 lines)
+// |// kbd output buffer has command|
+// source line 24 (1 lines)
+// |// kbd security lock not engaged|
+// source line 25 (1 lines)
+// |// kbd transmission error|
+// source line 26 (1 lines)
+// |// kbd receive error|
+// source line 27 (1 lines)
+// |// kbd parity error|
+// source line 29 (1 lines)
+// |// kbd controller port(O)|
+// source line 30 (1 lines)
+// |// read from RAM|
+// source line 31 (1 lines)
+// |// write to RAM|
+// source line 32 (1 lines)
+// |// disable auxiliary port|
+// source line 33 (1 lines)
+// |// enable auxiliary port|
+// source line 34 (1 lines)
+// |// test auxiliary port|
+// source line 35 (1 lines)
+// |// echo to keyboard port|
+// source line 36 (1 lines)
+// |// echo to auxiliary port|
+// source line 37 (1 lines)
+// |// write to auxiliary port|
+// source line 38 (1 lines)
+// |// start self-test|
+// source line 39 (1 lines)
+// |// test keyboard port|
+// source line 40 (1 lines)
+// |// disable keyboard port|
+// source line 41 (1 lines)
+// |// enable keyboard port|
+// source line 42 (1 lines)
+// |// pulse output bit 0|
+// source line 43 (1 lines)
+// |// pulse output bit 1|
+// source line 44 (1 lines)
+// |// pulse output bit 2|
+// source line 45 (1 lines)
+// |// pulse output bit 3|
+// source line 47 (1 lines)
+// |// kbd data port(I)|
+// source line 48 (1 lines)
+// |// kbd data port(O)|
+// source line 53 (1 lines)
+// |// convert to old scan codes|
+// source line 54 (1 lines)
+// |// disable mouse|
+// source line 55 (1 lines)
+// |// disable keyboard|
+// source line 56 (1 lines)
+// |// ignore security lock|
+// source line 57 (1 lines)
+// |// exit from protected mode reset|
+// source line 58 (1 lines)
+// |// enable mouse interrupt|
+// source line 59 (1 lines)
+// |// enable keyboard interrupt|
+// source line 62 (1 lines)
+// |/* keyboard commands */|
+// source line 63 (1 lines)
+// |// reset the keyboard|
+// source line 64 (1 lines)
+// |// request the keyboard resend the last byte|
+// source line 65 (1 lines)
+// |// resets keyboard to its power-on defaults|
+// source line 66 (1 lines)
+// |// as per KBC_SETDEFAULT, but also disable key scanning|
+// source line 67 (1 lines)
+// |// enable key scanning|
+// source line 68 (1 lines)
+// |// set typematic rate and delay|
+// source line 69 (1 lines)
+// |// set scancode translation table|
+// source line 70 (1 lines)
+// |// set mode indicators(i.e. LEDs)|
+// source line 71 (1 lines)
+// |// request an echo from the keyboard|
+// source line 73 (1 lines)
+// |/* keyboard responses */|
+// source line 74 (1 lines)
+// |// extended key sequence|
+// source line 75 (1 lines)
+// |// needs resend of command|
+// source line 76 (1 lines)
+// |// received a valid command|
+// source line 77 (1 lines)
+// |// flooded|
+// source line 78 (1 lines)
+// |// diagnosic failure|
+// source line 79 (1 lines)
+// |// break code prefix - sent on key release|
+// source line 80 (1 lines)
+// |// reset complete|
+// source line 81 (1 lines)
+// |// echo response|
+// source line 83 (1 lines)
+// |/* !__KERN_DRIVER_KBDREG_H__ */|
+// END ARCHIVE COMMENTS lab5_new(2).zip
+// BEGIN ARCHIVE COMMENTS lab5(2).zip
+// source line 4 (1 lines)
+// |// Special keycodes|
+// source line 17 (1 lines)
+// |/* This is i8042reg.h + kbdreg.h from NetBSD. */|
+// source line 19 (1 lines)
+// |// kbd controller status port(I)|
+// source line 20 (1 lines)
+// |// kbd data in buffer|
+// source line 21 (1 lines)
+// |// kbd input buffer low|
+// source line 22 (1 lines)
+// |// kbd input buffer low|
+// source line 23 (1 lines)
+// |// kbd output buffer has command|
+// source line 24 (1 lines)
+// |// kbd security lock not engaged|
+// source line 25 (1 lines)
+// |// kbd transmission error|
+// source line 26 (1 lines)
+// |// kbd receive error|
+// source line 27 (1 lines)
+// |// kbd parity error|
+// source line 29 (1 lines)
+// |// kbd controller port(O)|
+// source line 30 (1 lines)
+// |// read from RAM|
+// source line 31 (1 lines)
+// |// write to RAM|
+// source line 32 (1 lines)
+// |// disable auxiliary port|
+// source line 33 (1 lines)
+// |// enable auxiliary port|
+// source line 34 (1 lines)
+// |// test auxiliary port|
+// source line 35 (1 lines)
+// |// echo to keyboard port|
+// source line 36 (1 lines)
+// |// echo to auxiliary port|
+// source line 37 (1 lines)
+// |// write to auxiliary port|
+// source line 38 (1 lines)
+// |// start self-test|
+// source line 39 (1 lines)
+// |// test keyboard port|
+// source line 40 (1 lines)
+// |// disable keyboard port|
+// source line 41 (1 lines)
+// |// enable keyboard port|
+// source line 42 (1 lines)
+// |// pulse output bit 0|
+// source line 43 (1 lines)
+// |// pulse output bit 1|
+// source line 44 (1 lines)
+// |// pulse output bit 2|
+// source line 45 (1 lines)
+// |// pulse output bit 3|
+// source line 47 (1 lines)
+// |// kbd data port(I)|
+// source line 48 (1 lines)
+// |// kbd data port(O)|
+// source line 53 (1 lines)
+// |// convert to old scan codes|
+// source line 54 (1 lines)
+// |// disable mouse|
+// source line 55 (1 lines)
+// |// disable keyboard|
+// source line 56 (1 lines)
+// |// ignore security lock|
+// source line 57 (1 lines)
+// |// exit from protected mode reset|
+// source line 58 (1 lines)
+// |// enable mouse interrupt|
+// source line 59 (1 lines)
+// |// enable keyboard interrupt|
+// source line 62 (1 lines)
+// |/* keyboard commands */|
+// source line 63 (1 lines)
+// |// reset the keyboard|
+// source line 64 (1 lines)
+// |// request the keyboard resend the last byte|
+// source line 65 (1 lines)
+// |// resets keyboard to its power-on defaults|
+// source line 66 (1 lines)
+// |// as per KBC_SETDEFAULT, but also disable key scanning|
+// source line 67 (1 lines)
+// |// enable key scanning|
+// source line 68 (1 lines)
+// |// set typematic rate and delay|
+// source line 69 (1 lines)
+// |// set scancode translation table|
+// source line 70 (1 lines)
+// |// set mode indicators(i.e. LEDs)|
+// source line 71 (1 lines)
+// |// request an echo from the keyboard|
+// source line 73 (1 lines)
+// |/* keyboard responses */|
+// source line 74 (1 lines)
+// |// extended key sequence|
+// source line 75 (1 lines)
+// |// needs resend of command|
+// source line 76 (1 lines)
+// |// received a valid command|
+// source line 77 (1 lines)
+// |// flooded|
+// source line 78 (1 lines)
+// |// diagnosic failure|
+// source line 79 (1 lines)
+// |// break code prefix - sent on key release|
+// source line 80 (1 lines)
+// |// reset complete|
+// source line 81 (1 lines)
+// |// echo response|
+// source line 83 (1 lines)
+// |/* !__KERN_DRIVER_KBDREG_H__ */|
+// END ARCHIVE COMMENTS lab5(2).zip

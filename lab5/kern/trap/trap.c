@@ -226,3 +226,77 @@ void trap(struct trapframe *tf)
         }
     }
 }
+
+// 以下为三份代码合并时保留的版本注释。原始行号和历史说明以其标注的来源版本为准。
+// BEGIN ARCHIVE COMMENTS lab5_new(2).zip
+// source line 32 (1 lines)
+// |/* idt_init - initialize IDT to each of the entry points in kern/trap/vectors.S */|
+// source line 36 (2 lines)
+// |    /* Set sscratch register to 0, indicating to exception vector that we are|
+// |     * presently executing in the kernel */|
+// source line 39 (1 lines)
+// |    /* Set the exception vector address */|
+// source line 41 (1 lines)
+// |    /* Allow kernel to access user memory */|
+// source line 45 (1 lines)
+// |/* trap_in_kernel - test if trap happened in kernel */|
+// source line 54 (1 lines)
+// |    // cprintf("trapframe at 0x%x\n", tf);|
+// source line 100 (1 lines)
+// |//lab3 请补充你在lab3中的代码|
+// source line 106 (2 lines)
+// |/* 中断处理：时钟中断、软件中断、外部中断、未知中断。|
+// | * 这是 lab3 的遗留代码；lab5 的 exception_handler 由模块一负责。 */|
+// source line 142 (1 lines)
+// |//lab5 function1 YOUR CODE update exception_handler|
+// source line 149 (1 lines)
+// |        // interrupts|
+// source line 154 (1 lines)
+// |        // exceptions|
+// source line 159 (5 lines)
+// |/* *|
+// | * trap - handles or dispatches an exception/interrupt. if and when trap() returns,|
+// | * the code in kern/trap/trapentry.S restores the old CPU state saved in the|
+// | * trapframe and then uses the iret instruction to return from the exception.|
+// | * */|
+// source line 166 (1 lines)
+// |    // dispatch based on what type of trap occurred|
+// source line 167 (1 lines)
+// |    //    cputs("some trap");|
+// END ARCHIVE COMMENTS lab5_new(2).zip
+// BEGIN ARCHIVE COMMENTS lab5(2).zip
+// source line 32 (1 lines)
+// |/* idt_init - initialize IDT to each of the entry points in kern/trap/vectors.S */|
+// source line 36 (2 lines)
+// |    /* Set sscratch register to 0, indicating to exception vector that we are|
+// |     * presently executing in the kernel */|
+// source line 39 (1 lines)
+// |    /* Set the exception vector address */|
+// source line 41 (1 lines)
+// |    /* Allow kernel to access user memory */|
+// source line 45 (1 lines)
+// |/* trap_in_kernel - test if trap happened in kernel */|
+// source line 54 (1 lines)
+// |    // cprintf("trapframe at 0x%x\n", tf);|
+// source line 100 (1 lines)
+// |// lab3 时钟与异常分派基础|
+// source line 104 (2 lines)
+// |/* 中断处理：时钟中断、软件中断、外部中断、未知中断。|
+// | * 这是 lab3 的遗留代码；lab5 的 exception_handler 由模块一负责。 */|
+// source line 140 (1 lines)
+// |// lab5 function1 2510789 update exception_handler|
+// source line 171 (1 lines)
+// |        // interrupts|
+// source line 176 (1 lines)
+// |        // exceptions|
+// source line 181 (5 lines)
+// |/* *|
+// | * trap - handles or dispatches an exception/interrupt. if and when trap() returns,|
+// | * the code in kern/trap/trapentry.S restores the old CPU state saved in the|
+// | * trapframe and then uses the sret instruction to return from the exception.|
+// | * */|
+// source line 188 (1 lines)
+// |    // dispatch based on what type of trap occurred|
+// source line 189 (1 lines)
+// |    //    cputs("some trap");|
+// END ARCHIVE COMMENTS lab5(2).zip
