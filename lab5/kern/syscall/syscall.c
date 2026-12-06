@@ -8,7 +8,9 @@
 // lab5 function1 2510789
 // arg[0] 到 arg[4] 对应用户寄存器 a1 到 a5。各入口解包参数，再调用对应内核服务。
 
-// SYS_exit（a0 = 1）结束当前进程。a1 是留给父进程读取的退出码。
+// SYS_exit（a0 = 1）结束当前进程。a1 是退出码，通常 0 表示成功。
+// 例如 exit(23) 会留下退出码 23，父进程可以用 waitpid(pid, &code) 取到它。
+// waitpid 的返回值为 0 表示回收成功，code 存放的是子进程的退出码。
 static int sys_exit(uint64_t arg[])
 {
     int exit_code = (int)arg[0];
